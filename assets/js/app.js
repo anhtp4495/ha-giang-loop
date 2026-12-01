@@ -29,7 +29,7 @@
 			{ time: "09:15 - 09:45", type: "📸 Check-in", title: "Lô Lô Chải", location: "Lô Lô Chải", isHighlight: false, icon: "fa-route", imageUrl: "assets/images/lo_lo_chai.jpg" },
 			{ time: "09:45 - 10:45", type: "📸 Check-in", title: "Tả Gia Khâu", location: "Tả Gia Khâu", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/ta_gia_khau.jpg" },
 			{ time: "11:15 - 11:30", type: "📸 Check-in", title: "Chạm Lũng Cú", location: "Chạm Lũng Cú", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/cham_lung_cu.jpg" },
-			{ time: "11:45 - 12:00", type: "🌄 Ngắm cảnh", title: "Điểm ngắm toàn cảnh Khia Lía", location: "Khia Lía", isHighlight: false, icon: "fa-mountain", imageUrl: "assets/images/khe_lia.jpg"  },
+			{ time: "11:45 - 12:00", type: "🌄 Ngắm cảnh", title: "Điểm ngắm toàn cảnh Khia Lía", location: "Khia Lía", isHighlight: false, icon: "fa-mountain", imageUrl: "assets/images/khe_lia.webp"  },
 			{ time: "12:15 - 12:30", type: "🏠 Trả phòng", title: "Trả phòng Maison de Hill Home", location: "Maison de Hill Home", isHighlight: false, icon: "fa-bed" },
 			{ time: "12:30 - 14:30", type: "🍱 Ăn trưa", title: "Ăn trưa và nghỉ ngơi tại Đồng Văn", location: "Đồng Văn", isHighlight: false, icon: "fa-utensils" },
 			{ time: "15:30 - 16:00", type: "📸 Check-in", title: "Mỏm đá rồng A Páo", location: "Mỏm đá rồng A Páo", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/mon_da_rong_a_Pao.png" },
