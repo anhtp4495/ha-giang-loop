@@ -2,7 +2,7 @@
         // Dữ liệu Lịch trình Ngày 1 chuẩn từ yêu cầu
         const day1Data = [
             { time: "07:30", type: "🚗 Khởi hành", title: "Khởi hành chuyến đi", location: "TP. Hà Giang", isHighlight: false, icon: "fa-car" },
-            { time: "07:30 - 07:45", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: true, icon: "fa-camera" },
+            { time: "07:30 - 07:45", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: true, icon: "fa-camera", imageUrl: "assets/images/ngay_04_12_2026.jpg" },
             { time: "07:45 - 08:15", type: "🍜 Ăn sáng", title: "Bánh cuốn Cao Bằng", location: "TP. Hà Giang", isHighlight: false, icon: "fa-utensils" },
             { time: "08:15 - 09:15", type: "🚗 Di chuyển", title: "Di chuyển đi Quản Bạ", location: "TP. Hà Giang → Quản Bạ", isHighlight: false, icon: "fa-route" },
             { time: "09:15 - 09:30", type: "📸 Check-in", title: "Cổng Trời Quản Bạ", location: "Cổng Trời Quản Bạ", isHighlight: true, icon: "fa-mountain-sun", note: "Điểm ngắm nhìn toàn cảnh thung lũng Quản Bạ tuyệt đẹp từ trên cao." },
@@ -37,7 +37,7 @@
 			{ time: "06:30 - 07:00", type: "🍜 Ăn sáng", title: "Ăn sáng tại Maison de Hill Home", location: "Maison de Hill Home", isHighlight: false, icon: "fa-utensils" },
 			{ time: "07:00", type: "🚗 Khởi hành", title: "Khởi hành từ Đồng Văn", location: "Đồng Văn", isHighlight: false, icon: "fa-motorcycle" },
 			{ time: "07:00 - 08:00", type: "🚗 Di chuyển", title: "Di chuyển Đồng Văn → Cột cờ Lũng Cú", location: "Đồng Văn → Cột cờ Lũng Cú", isHighlight: false, icon: "fa-route" },
-			{ time: "08:00 - 08:30", type: "📸 Check-in", title: "Cột cờ Lũng Cú", location: "Lũng Cú, Đồng Văn", isHighlight: true, icon: "fa-flag" },
+			{ time: "08:00 - 08:30", type: "📸 Check-in", title: "Cột cờ Lũng Cú", location: "Lũng Cú, Đồng Văn", isHighlight: true, icon: "fa-flag", imageUrl: "assets/images/ngay_05_12_2026.jpeg" },
 			{ time: "08:30 - 08:45", type: "🚗 Di chuyển", title: "Di chuyển Cột cờ Lũng Cú → Điểm cực bắc", location: "Cột cờ Lũng Cú → Điểm cực bắc", isHighlight: false, icon: "fa-route" },
 			{ time: "08:45 - 09:15", type: "📸 Tham quan", title: "Điểm cực bắc Việt Nam", location: "Điểm cực bắc Việt Nam", isHighlight: true, icon: "fa-compass" },
 			{ time: "09:15 - 09:45", type: "📸 Tham quan", title: "Di chuyển Điểm cực bắc → Lô Lô Chải", location: "Điểm cực bắc → Lô Lô Chải", isHighlight: false, icon: "fa-route" },
@@ -66,7 +66,7 @@
 		const day3Data = [
 			{ time: "07:00", type: "🚗 Khởi hành", title: "Khởi hành từ Mèo Vạc", location: "Mèo Vạc", isHighlight: false, icon: "fa-motorcycle" },
 			{ time: "07:00 - 07:45", type: "🚗 Di chuyển", title: "Di chuyển Mèo Vạc → Bến thuyền Hẻm Tu Sản", location: "Mèo Vạc → Bến thuyền Hẻm Tu Sản", isHighlight: false, icon: "fa-route" },
-			{ time: "07:45 - 08:00", type: "📸 Check-in", title: "Bến thuyền hẻm Tu Sản", location: "Bến thuyền Hẻm Tu Sản", isHighlight: false, icon: "fa-camera" },
+			{ time: "07:45 - 08:00", type: "📸 Check-in", title: "Bến thuyền hẻm Tu Sản", location: "Bến thuyền Hẻm Tu Sản", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/ngay_06_12_2026.png" },
 			{ time: "08:00 - 10:00", type: "🛥️ Đi thuyền", title: "Đi thuyền trên Sông Nho Quế", location: "Sông Nho Quế", isHighlight: true, icon: "fa-ship" },
 			{ time: "10:00 - 10:45", type: "🚗 Di chuyển", title: "Di chuyển Bến thuyền Hẻm Tu Sản → Mèo Vạc (Dư thời gian thì sẽ đi Kho Tấu Viewpoint)", location: "Bến thuyền Hẻm Tu Sản → Mèo Vạc", isHighlight: false, icon: "fa-route" },
 			{ time: "10:45 - 11:00", type: "🏠 Trả phòng", title: "Trả phòng Lo Lo Guesthouse", location: "Lo Lo Guesthouse", isHighlight: false, icon: "fa-bed" },
@@ -94,7 +94,7 @@
 			{ time: "06:00 - 06:30", type: "🌄 Ngắm cảnh", title: "Đèo gió Minh Sơn", location: "Đèo gió Minh Sơn", isHighlight: true, icon: "fa-wind" },
 			{ time: "06:30 - 07:30", type: "🚗 Di chuyển", title: "Bắc Giáp", location: "Bắc Giáp", isHighlight: false, icon: "fa-route" },
 			{ time: "07:30 - 07:45", type: "🚗 Di chuyển", title: "Quốc lộ 34", location: "Quốc lộ 34", isHighlight: false, icon: "fa-road" },
-			{ time: "07:45 - 08:15", type: "📸 Check-in", title: "P'apiu Resort, con đường thổ cẩm", location: "P'apiu Resort", isHighlight: false, icon: "fa-camera" },
+			{ time: "07:45 - 08:15", type: "📸 Check-in", title: "P'apiu Resort, con đường thổ cẩm", location: "P'apiu Resort", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/ngay_07_12_2026.jpeg" },
 			{ time: "08:15 - 08:30", type: "⏸️ Nghỉ chân", title: "Rest stop Ha Giang Loop", location: "Rest stop Ha Giang Loop", isHighlight: false, icon: "fa-mug-hot" },
 			{ time: "08:30 - 09:00", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: false, icon: "fa-flag-checkered" },
 			{ time: "09:30 - 09:35", type: "🛵 Trả xe", title: "Trả xe máy tại điểm thuê", location: "TP. Hà Giang", isHighlight: false, icon: "fa-motorcycle" },
@@ -167,7 +167,7 @@
 
                     <!-- Thẻ Nội Dung (Content Card) -->
                     <div class="ml-3 sm:ml-4 flex-1">
-                        <div class="p-4 sm:p-5 rounded-2xl transition-all duration-200 border ${isStar ? 'bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-white border-amber-300 highlight-card' : 'bg-white border-gray-100 hover:border-hg-leaf/40 hover:shadow-md'}">
+                        <div class="p-4 sm:p-5 rounded-2xl transition-all duration-200 border ${isStar ? 'bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-white border-amber-300 highlight-card' : 'bg-white border-gray-100 hover:border-hg-leaf/40 hover:shadow-md'} ${item.imageUrl ? 'cursor-pointer hover:ring-2 hover:ring-hg-leaf/40' : ''}" ${item.imageUrl ? `role="button" tabindex="0" title="Nhấn để xem ảnh địa điểm" onclick="showTimelineImage('${item.imageUrl}')" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showTimelineImage('${item.imageUrl}'); }"` : ""}>
                             
                             <!-- Header thông tin thời gian & badge -->
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
@@ -210,6 +210,21 @@
             });
 
             container.innerHTML = html;
+        }
+
+        // Hiển thị ảnh gắn với timeline item khi người dùng chọn địa điểm
+        function showTimelineImage(imageUrl) {
+            if (!imageUrl) return;
+
+            const imgEl = document.getElementById('dayImage');
+            const notice = document.getElementById('imageFallbackNotice');
+
+            if (imgEl) {
+                imgEl.src = imageUrl;
+                imgEl.alt = 'Hình ảnh địa điểm trong lịch trình Hà Giang';
+            }
+
+            if (notice) notice.classList.add('hidden');
         }
 
         // Xử lý khi ảnh local assets/images/ngay_04_12_2026.jpg lỗi hoặc chưa có sẵn
