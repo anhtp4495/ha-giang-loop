@@ -1,0 +1,30 @@
+/* Tùy chỉnh thanh cuộn đẹp mắt */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D6A4F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1B4D3E;
+        }
+
+        /* Hiệu ứng mượt cho điểm nốt Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 23px;
+            top: 24px;
+            bottom: 24px;
+            width: 3px;
+            background: linear-gradient(to bottom, #2D6A4F, #D96B43, #E0A96D);
+            z-index: 0;
+        }
+
+        /* Glow effect cho highlight card */
+        .highlight-card {
+            box-shadow: 0 4px 20px -2px rgba(217, 107, 67, 0.25);
+        }
