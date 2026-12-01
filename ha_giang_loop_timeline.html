@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hà Giang Loop - Lịch Trình 4 Ngày 3 Đêm</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Be Vietnam Pro', 'sans-serif'],
+                    },
+                    colors: {
+                        hg: {
+                            forest: '#1B4D3E',    // Xanh lá sẫm đại ngàn
+                            leaf: '#2D6A4F',      // Xanh tươi núi rừng
+                            terracotta: '#D96B43',// Cam đất nung / gạch
+                            ochre: '#E0A96D',     // Vàng nghệ / nắng núi
+                            stone: '#F4F5F0',     // Xám đá nhẹ
+                            dark: '#1C2526',      // Đêm Đồng Văn
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn đẹp mắt */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D6A4F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1B4D3E;
+        }
+
+        /* Hiệu ứng mượt cho điểm nốt Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 23px;
+            top: 24px;
+            bottom: 24px;
+            width: 3px;
+            background: linear-gradient(to bottom, #2D6A4F, #D96B43, #E0A96D);
+            z-index: 0;
+        }
+
+        /* Glow effect cho highlight card */
+        .highlight-card {
+            box-shadow: 0 4px 20px -2px rgba(217, 107, 67, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-hg-stone text-hg-dark font-sans antialiased selection:bg-hg-terracotta selection:text-white">
+
+    <!-- Header Header/Banner -->
+    <header class="bg-hg-forest text-white shadow-lg relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-hg-terracotta/30 border border-hg-terracotta/50 px-3 py-1 rounded-full text-xs font-semibold text-hg-ochre mb-2">
+                        <i class="fa-solid fa-compass animate-spin" style="animation-duration: 10s;"></i> Chuyến Đi Khám Phá Hà Giang
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">HÀ GIANG LOOP 4N3Đ</h1>
+                    <p class="text-hg-stone/80 text-sm md:text-base mt-1">Lịch trình chi tiết khám phá Cao nguyên đá kỳ vĩ</p>
+                </div>
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/10 text-sm">
+                    <i class="fa-regular fa-calendar-days text-hg-ochre text-lg"></i>
+                    <div>
+                        <div class="text-xs text-white/70">Thời gian khởi hành</div>
+                        <div class="font-bold text-white">04/12/2026 - 07/12/2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs (Ngày 1 -> Ngày 4) -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-2 sm:space-x-4 overflow-x-auto py-3 no-scrollbar" id="dayTabs">
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-hg-forest text-white shadow-md flex items-center gap-2">
+                    <span>Ngày 1</span>
+                    <span class="text-xs font-normal opacity-80">(04/12)</span>
+                </button>
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-gray-100 text-gray-600 hover:bg-gray-200 flex items-center gap-2">
+                    <span>Ngày 2</span>
+                    <span class="text-xs font-normal opacity-70">(05/12)</span>
+                </button>
+                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-gray-100 text-gray-600 hover:bg-gray-200 flex items-center gap-2">
+                    <span>Ngày 3</span>
+                    <span class="text-xs font-normal opacity-70">(06/12)</span>
+                </button>
+                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-gray-100 text-gray-600 hover:bg-gray-200 flex items-center gap-2">
+                    <span>Ngày 4</span>
+                    <span class="text-xs font-normal opacity-70">(07/12)</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- VÙNG BÊN TRÁI: HIỂN THỊ HÌNH ẢNH CỐ ĐỊNH (4/12 Cols trên Desktop) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+                <div class="bg-white p-3 rounded-2xl shadow-xl border border-gray-100 relative group overflow-hidden">
+                    <div class="relative w-full h-[380px] sm:h-[450px] md:h-[500px] lg:h-[560px] rounded-xl overflow-hidden bg-gray-100">
+                        
+                        <!-- Tag <img> chính theo yêu cầu -->
+                        <img 
+                            id="dayImage"
+                            src="ngay_04_12_2026.jpg" 
+                            alt="Hình ảnh lịch trình Hà Giang Ngày 04/12/2026" 
+                            class="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                            onerror="handleImageError(this)"
+                        />
+
+                        <!-- Overlay gradient mượt cho ảnh -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+
+                        <!-- Badge ngày trên ảnh -->
+                        <div class="absolute top-4 left-4 bg-hg-forest/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow border border-white/20 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-hg-ochre"></i>
+                            <span id="imgDateTag">Hành Trình Ngày 1 (04/12/2026)</span>
+                        </div>
+
+                        <!-- Caption bên dưới ảnh -->
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <div class="text-xs uppercase tracking-wider font-semibold text-hg-ochre mb-1" id="imgSubtitle">TP. Hà Giang → Quản Bạ → Yên Minh → Đồng Văn</div>
+                            <h2 class="text-xl font-bold leading-tight drop-shadow-md" id="imgTitle">Cổng Trời Quản Bạ & Dốc Thẩm Mã</h2>
+                            <p class="text-xs text-white/80 mt-1 line-clamp-2" id="imgDesc">Hành trình khám phá những con dốc huyền thoại và bản làng văn hóa độc đáo miền đá nở hoa.</p>
+                        </div>
+                    </div>
+
+                    <!-- Thông báo Fallback khi chưa có file ngay_04_12_2026.jpg local -->
+                    <div id="imageFallbackNotice" class="hidden mt-3 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 flex items-start gap-2">
+                        <i class="fa-solid fa-circle-info text-amber-600 mt-0.5 shrink-0"></i>
+                        <div>
+                            <strong>Đã kích hoạt ảnh đại diện minh họa!</strong> Để hiển thị ảnh cá nhân của bạn, hãy đặt file ảnh tên <code class="bg-amber-100 px-1 py-0.5 rounded text-amber-900 font-mono">ngay_04_12_2026.jpg</code> chung thư mục với file HTML này.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thống kê nhanh / Card phụ -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 grid grid-cols-3 gap-2 text-center text-xs">
+                    <div class="p-2 bg-hg-stone rounded-xl">
+                        <div class="text-gray-500 mb-1">Quãng đường</div>
+                        <div class="font-bold text-hg-forest text-sm">~150 KM</div>
+                    </div>
+                    <div class="p-2 bg-hg-stone rounded-xl">
+                        <div class="text-gray-500 mb-1">Điểm dừng</div>
+                        <div class="font-bold text-hg-terracotta text-sm">14 Điểm</div>
+                    </div>
+                    <div class="p-2 bg-hg-stone rounded-xl">
+                        <div class="text-gray-500 mb-1">Điểm nhấn ⭐</div>
+                        <div class="font-bold text-amber-600 text-sm">6 Check-in</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VÙNG BÊN PHẢI: TIMELINE LỊCH TRÌNH CHI TIẾT (7/12 Cols trên Desktop) -->
+            <div class="lg:col-span-7">
+
+                <!-- Tiêu đề ngày chính -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs font-bold text-hg-terracotta uppercase tracking-wider">Chặng Lịch Trình</div>
+                        <h2 class="text-2xl font-extrabold text-hg-dark" id="currentDayTitle">Ngày 1: TP. Hà Giang - Yên Minh - Đồng Văn</h2>
+                        <p class="text-xs text-gray-500 mt-1" id="currentDaySubtitle">Thứ Sáu, ngày 04/12/2026</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-lg w-fit">
+                        <i class="fa-solid fa-sun text-amber-500"></i> Hoàng hôn: 17:15
+                    </div>
+                </div>
+
+                <!-- Container chứa Timeline Ngày 1 -->
+                <div id="timeline-day-1" class="day-timeline relative pl-2 sm:pl-4 space-y-4">
+                    <div class="timeline-line"></div>
+                    <!-- Các mốc thời gian sẽ được nạp bằng JavaScript -->
+                </div>
+
+                <!-- Placeholder Container cho các ngày 2, 3, 4 (Được generate bằng JS) -->
+                <div id="timeline-day-2" class="day-timeline relative pl-2 sm:pl-4 space-y-4 hidden"></div>
+                <div id="timeline-day-3" class="day-timeline relative pl-2 sm:pl-4 space-y-4 hidden"></div>
+                <div id="timeline-day-4" class="day-timeline relative pl-2 sm:pl-4 space-y-4 hidden"></div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-hg-dark text-white/60 py-8 mt-12 border-t border-gray-800 text-center text-xs">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-medium text-white/80">Hà Giang Loop Tour 2026 • Chúc bạn có một chuyến đi an toàn & tràn ngập niềm vui!</p>
+            <p class="mt-2 text-gray-400">Giao diện responsive tương thích mọi thiết bị (Mobile, Tablet, Laptop)</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT XỬ LÝ DỮ LIỆU & GIAO DIỆN -->
+    <script>
+        // Dữ liệu Lịch trình Ngày 1 chuẩn từ yêu cầu
+        const day1Data = [
+            { time: "07:30", type: "🚗 Khởi hành", title: "Khởi hành chuyến đi", location: "TP. Hà Giang", isHighlight: false, icon: "fa-car" },
+            { time: "07:30 - 07:45", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: true, icon: "fa-camera" },
+            { time: "07:45 - 08:15", type: "🍜 Ăn sáng", title: "Bánh cuốn Cao Bằng", location: "TP. Hà Giang", isHighlight: false, icon: "fa-utensils" },
+            { time: "08:15 - 09:15", type: "🚗 Di chuyển", title: "Di chuyển đi Quản Bạ", location: "TP. Hà Giang → Quản Bạ", isHighlight: false, icon: "fa-route" },
+            { time: "09:15 - 09:30", type: "📸 Check-in", title: "Cổng Trời Quản Bạ", location: "Cổng Trời Quản Bạ", isHighlight: true, icon: "fa-mountain-sun", note: "Điểm ngắm nhìn toàn cảnh thung lũng Quản Bạ tuyệt đẹp từ trên cao." },
+            { time: "09:30 - 09:45", type: "🚗 Di chuyển", title: "Di chuyển đi Núi Đôi", location: "Cổng Trời Quản Bạ → Núi Đôi Cô Tiên", isHighlight: false, icon: "fa-route" },
+            { time: "09:45 - 10:00", type: "📸 Check-in", title: "Núi đôi Cô Tiên", location: "Núi đôi Cô Tiên", isHighlight: false, icon: "fa-camera" },
+            { time: "10:00 - 10:30", type: "🚗 Di chuyển", title: "Di chuyển đến Cán Tỷ", location: "Quản Bạ → Cán Tỷ", isHighlight: false, icon: "fa-route" },
+            { time: "10:30 - 10:50", type: "📸 Check-in", title: "Cây Cô Đơn Cán Tỷ", location: "Cây Cô Đơn Cán Tỷ", isHighlight: true, icon: "fa-tree", note: "Cây nghiến cổ thụ mọc đơn độc bên vách đá hoành tráng." },
+            { time: "10:50 - 11:00", type: "🚗 Di chuyển", title: "Di chuyển đến biển chỉ dẫn Yên Minh", location: "Cây cô đơn → Khu vực biển chỉ dẫn Yên Minh", isHighlight: false, icon: "fa-route" },
+            { time: "11:00 - 11:05", type: "📸 Check-in", title: "Biển chỉ dẫn Yên Minh", location: "Biển chỉ dẫn Yên Minh", isHighlight: false, icon: "fa-map-pin" },
+            { time: "11:05 - 11:45", type: "🚗 Di chuyển", title: "Cán Tỷ → Thị trấn Yên Minh", location: "Tuyến 22 km qua Cây cô đơn (không đi tuyến 41 km qua rừng thông)", isHighlight: false, icon: "fa-road" },
+            { time: "11:45 - 12:00", type: "📸 Check-in", title: "Cánh đồng hoa tam giác mạch", location: "Yên Minh", isHighlight: false, icon: "fa-spa" },
+            { time: "12:00 - 13:00", type: "🍜 Ăn trưa + nghỉ ngơi", title: "Nghỉ ngơi và ăn trưa", location: "Thị trấn Yên Minh", isHighlight: false, icon: "fa-utensils" },
+            { time: "13:00 - 13:30", type: "🚗 Di chuyển", title: "Yên Minh → Dốc Thẩm Mã", location: "Yên Minh → Dốc Thẩm Mã", isHighlight: false, icon: "fa-route" },
+            { time: "13:30 - 13:45", type: "📸 Check-in", title: "Dốc Thẩm Mã", location: "Dốc Thẩm Mã", isHighlight: true, icon: "fa-dharmachakra", note: "Con dốc 9 tầng khúc khuỷu huyền thoại nổi tiếng nhất Hà Giang." },
+            { time: "13:45 - 14:00", type: "🚗 Di chuyển", title: "Dốc Thẩm Mã → Dốc Chín Khoanh", location: "Dốc Thẩm Mã → Dốc Chín Khoanh", isHighlight: false, icon: "fa-route" },
+            { time: "14:00 - 14:15", type: "📸 Check-in", title: "View Thuỵ Sĩ Hà Giang", location: "Dốc Chín Khoanh", isHighlight: true, icon: "fa-hill-rockslide", note: "Góc ngắm cảnh thung lũng đẹp mơ màng như khung cảnh Thụy Sĩ." },
+            { time: "14:15 - 14:30", type: "🚗 Di chuyển", title: "Dốc Chín Khoanh → Sủng Là", location: "Dốc Chín Khoanh → Sủng Là", isHighlight: false, icon: "fa-route" },
+            { time: "14:30 - 15:00", type: "🏛️ Tham quan", title: "Phim trường 'Chuyện của Pao'", location: "Làng Sủng Là", isHighlight: false, icon: "fa-house-chimney" },
+            { time: "15:00 - 15:45", type: "🚗 Di chuyển", title: "Sủng Là → Làng Gỗ Cổ Lao Xá", location: "Sủng Là → Làng Gỗ Cổ Lao Xá", isHighlight: false, icon: "fa-route" },
+            { time: "15:45 - 16:15", type: "🌄 Ngắm cảnh và cafe", title: "Làng Gỗ Cổ Lao Xá", location: "Làng Gỗ Cổ Lao Xá", isHighlight: true, icon: "fa-mug-hot", note: "Thưởng thức cafe không gian yên bình trong ngôi làng cổ người H'Mông." },
+            { time: "16:15 - 16:30", type: "📸 Check-in", title: "Cây cô cô", location: "Lao Xá", isHighlight: false, icon: "fa-tree" },
+            { time: "16:30 - 17:30", type: "🚗 Di chuyển", title: "Lao Xá → Đồng Văn", location: "Lao Xá → Đồng Văn (Lưu ý: 17:15 mặt trời lặn)", isHighlight: false, icon: "fa-sun" },
+            { time: "17:30 - 18:00", type: "📸 Check-in", title: "Ngắm hoàng hôn", location: "Cao nguyên đá Đồng Văn", isHighlight: false, icon: "fa-cloud-sun" },
+            { time: "18:00 - 19:00", type: "🏠 Nhận phòng + nghỉ ngơi", title: "Check-in Homestay", location: "Maison de Hill Home", isHighlight: true, icon: "fa-bed", note: "Nghỉ ngơi và hồi phục sức khỏe sau ngày dài di chuyển." },
+            { time: "19:00 - 20:30", type: "🍲 Ăn tối", title: "Thưởng thức lẩu gà đen", location: "GIÀNG QUÁN", isHighlight: false, icon: "fa-bowl-food" },
+            { time: "20:30 - 22:00", type: "📸 Check-in", title: "Tham quan Phố cổ Đồng Văn", location: "Phố cổ Đồng Văn", isHighlight: false, icon: "fa-store" },
+            { time: "22:00", type: "😴 Kết thúc ngày", title: "Nghỉ đêm", location: "Maison de Hill Home", isHighlight: false, icon: "fa-moon" }
+        ];
+
+        // Dữ liệu mẫu mở rộng cho Ngày 2, 3, 4
+		const day2Data = [
+			{ time: "06:30 - 07:00", type: "🍜 Ăn sáng", title: "Ăn sáng tại Maison de Hill Home", location: "Maison de Hill Home", isHighlight: false, icon: "fa-utensils" },
+			{ time: "07:00", type: "🚗 Khởi hành", title: "Khởi hành từ Đồng Văn", location: "Đồng Văn", isHighlight: false, icon: "fa-motorcycle" },
+			{ time: "07:00 - 08:00", type: "🚗 Di chuyển", title: "Di chuyển Đồng Văn → Cột cờ Lũng Cú", location: "Đồng Văn → Cột cờ Lũng Cú", isHighlight: false, icon: "fa-route" },
+			{ time: "08:00 - 08:30", type: "📸 Check-in", title: "Cột cờ Lũng Cú", location: "Lũng Cú, Đồng Văn", isHighlight: true, icon: "fa-flag" },
+			{ time: "08:30 - 08:45", type: "🚗 Di chuyển", title: "Di chuyển Cột cờ Lũng Cú → Điểm cực bắc", location: "Cột cờ Lũng Cú → Điểm cực bắc", isHighlight: false, icon: "fa-route" },
+			{ time: "08:45 - 09:15", type: "📸 Tham quan", title: "Điểm cực bắc Việt Nam", location: "Điểm cực bắc Việt Nam", isHighlight: true, icon: "fa-compass" },
+			{ time: "09:15 - 09:45", type: "📸 Tham quan", title: "Di chuyển Điểm cực bắc → Lô Lô Chải", location: "Điểm cực bắc → Lô Lô Chải", isHighlight: false, icon: "fa-route" },
+			{ time: "09:45 - 10:45", type: "📸 Check-in", title: "Tả Gia Khâu / Tả Giao Khâu", location: "Gần Làng Lô Lô Chải", isHighlight: false, icon: "fa-camera" },
+			{ time: "10:45 - 11:15", type: "🚗 Di chuyển", title: "Di chuyển Lô Lô Chải → Chạm Lũng Cú", location: "Lô Lô Chải → Chạm Lũng Cú", isHighlight: false, icon: "fa-route" },
+			{ time: "11:15 - 11:30", type: "📸 Check-in", title: "Chạm Lũng Cú", location: "Chạm Lũng Cú", isHighlight: false, icon: "fa-camera" },
+			{ time: "11:30 - 11:45", type: "🚗 Di chuyển", title: "Di chuyển Chạm Lũng Cú → Khia Lía", location: "Chạm Lũng Cú → Khia Lía", isHighlight: false, icon: "fa-route" },
+			{ time: "11:45 - 12:00", type: "🌄 Ngắm cảnh", title: "Điểm ngắm toàn cảnh Khia Lía", location: "Khia Lía", isHighlight: false, icon: "fa-mountain" },
+			{ time: "12:00 - 12:15", type: "🚗 Di chuyển", title: "Di chuyển Khia Lía → Đồng Văn", location: "Khia Lía → Đồng Văn", isHighlight: false, icon: "fa-route" },
+			{ time: "12:15 - 12:30", type: "🏠 Trả phòng", title: "Trả phòng Maison de Hill Home", location: "Maison de Hill Home", isHighlight: false, icon: "fa-bed" },
+			{ time: "12:30 - 14:30", type: "🍱 Ăn trưa", title: "Ăn trưa và nghỉ ngơi tại Đồng Văn", location: "Đồng Văn", isHighlight: false, icon: "fa-utensils" },
+			{ time: "14:30 - 15:30", type: "🚗 Di chuyển", title: "Di chuyển Đồng Văn → Mỏm đá rồng A Páo", location: "Đồng Văn → Mỏm đá rồng A Páo", isHighlight: false, icon: "fa-route" },
+			{ time: "15:30 - 16:00", type: "📸 Check-in", title: "Mỏm đá rồng A Páo", location: "Mỏm đá rồng A Páo", isHighlight: false, icon: "fa-camera" },
+			{ time: "16:00 - 16:10", type: "🚗 Di chuyển", title: "Di chuyển Mỏm đá rồng A Páo → Đài tưởng niệm Con đường Hạnh Phúc", location: "Mỏm đá rồng A Páo → Đài tưởng niệm Con đường Hạnh Phúc", isHighlight: false, icon: "fa-route" },
+			{ time: "16:10 - 16:30", type: "📸 Check-in", title: "Đài tưởng niệm Con đường Hạnh Phúc Trạm Thông tin Mèo Vạc", location: "Mã Pì Lèng, Mèo Vạc", isHighlight: true, icon: "fa-monument" },
+			{ time: "16:30 - 16:45", type: "🚗 Di chuyển", title: "Di chuyển → Mã Pì Lèng Panorama Cafe", location: "Mã Pì Lèng Panorama Cafe", isHighlight: false, icon: "fa-route" },
+			{ time: "16:45 - 17:30", type: "🌄 Ngắm cảnh", title: "Ma Pi Leng Panorama Hotel", location: "Đèo Mã Pì Lèng", isHighlight: true, icon: "fa-mountain-sun" },
+			{ time: "17:30 - 19:00", type: "🚗 Di chuyển", title: "Di chuyển → Mèo Vạc", location: "Mã Pì Lèng → Mèo Vạc", isHighlight: false, icon: "fa-route" },
+			{ time: "19:00 - 20:00", type: "🏠 Nhận phòng", title: "Nhận phòng Lo Lo Guesthouse", location: "Lo Lo Guesthouse, Mèo Vạc", isHighlight: false, icon: "fa-bed" },
+			{ time: "20:00 - 21:00", type: "🍲 Ăn tối", title: "Ăn tối tại Mèo Vạc", location: "Mèo Vạc", isHighlight: false, icon: "fa-utensils" },
+			{ time: "21:00 - 22:00", type: "🏛️ Tham quan", title: "Tham quan Chợ đêm Mèo Vạc", location: "Chợ đêm Mèo Vạc", isHighlight: false, icon: "fa-store" },
+			{ time: "22:00", type: "🌙 Kết thúc ngày", title: "Kết thúc ngày — Ngủ tại Mèo Vạc", location: "Lo Lo Guesthouse, Mèo Vạc", isHighlight: false, icon: "fa-moon" }
+		];
+
+		const day3Data = [
+			{ time: "07:00", type: "🚗 Khởi hành", title: "Khởi hành từ Mèo Vạc", location: "Mèo Vạc", isHighlight: false, icon: "fa-motorcycle" },
+			{ time: "07:00 - 07:45", type: "🚗 Di chuyển", title: "Di chuyển Mèo Vạc → Bến thuyền Hẻm Tu Sản", location: "Mèo Vạc → Bến thuyền Hẻm Tu Sản", isHighlight: false, icon: "fa-route" },
+			{ time: "07:45 - 08:00", type: "📸 Check-in", title: "Bến thuyền hẻm Tu Sản", location: "Bến thuyền Hẻm Tu Sản", isHighlight: false, icon: "fa-camera" },
+			{ time: "08:00 - 10:00", type: "🛥️ Đi thuyền", title: "Đi thuyền trên Sông Nho Quế", location: "Sông Nho Quế", isHighlight: true, icon: "fa-ship" },
+			{ time: "10:00 - 10:45", type: "🚗 Di chuyển", title: "Di chuyển Bến thuyền Hẻm Tu Sản → Mèo Vạc (Dư thời gian thì sẽ đi Kho Tấu Viewpoint)", location: "Bến thuyền Hẻm Tu Sản → Mèo Vạc", isHighlight: false, icon: "fa-route" },
+			{ time: "10:45 - 11:00", type: "🏠 Trả phòng", title: "Trả phòng Lo Lo Guesthouse", location: "Lo Lo Guesthouse", isHighlight: false, icon: "fa-bed" },
+			{ time: "11:00 - 12:00", type: "🍱 Ăn trưa", title: "Ăn trưa tại Mèo Vạc", location: "Mèo Vạc", isHighlight: false, icon: "fa-utensils" },
+			{ time: "12:00 - 13:00", type: "🚗 Di chuyển", title: "Di chuyển Mèo Vạc → Dốc cua chữ M", location: "Mèo Vạc → Dốc cua chữ M", isHighlight: false, icon: "fa-route" },
+			{ time: "13:00 - 13:15", type: "📸 Check-in", title: "M shape turn View point", location: "Dốc cua chữ M", isHighlight: true, icon: "fa-camera" },
+			{ time: "13:15 - 13:30", type: "🚗 Di chuyển", title: "Di chuyển Dốc cua chữ M → Thị trấn Mậu Duệ", location: "Dốc cua chữ M → Thị trấn Mậu Duệ", isHighlight: false, icon: "fa-route" },
+			{ time: "13:30 - 14:00", type: "🚗 Di chuyển", title: "Di chuyển Thị trấn Mậu Duệ → Điểm ngắm Mậu Duệ", location: "Thị trấn Mậu Duệ → Điểm ngắm Mậu Duệ", isHighlight: false, icon: "fa-route" },
+			{ time: "14:00 - 14:15", type: "📸 Check-in", title: "Điểm ngắm Mậu Duệ", location: "Điểm ngắm Mậu Duệ", isHighlight: false, icon: "fa-mountain" },
+			{ time: "14:15 - 14:30", type: "🚗 Di chuyển", title: "Di chuyển Mậu Duệ → Trạm Thông Tin Du Già", location: "Mậu Duệ → Trạm Thông Tin Du Già", isHighlight: false, icon: "fa-route" },
+			{ time: "14:30 - 15:00", type: "📸 Check-in", title: "Trạm Thông Tin Du Già", location: "Trạm Thông Tin Du Già", isHighlight: true, icon: "fa-camera" },
+			{ time: "15:00 - 16:00", type: "🚗 Di chuyển", title: "Di chuyển Trạm Thông Tin Du Già → Homestay", location: "Trạm Thông Tin Du Già → Falls Junction Homestay", isHighlight: false, icon: "fa-route" },
+			{ time: "16:00 - 16:30", type: "🏠 Nhận phòng", title: "Nhận phòng Falls Junction Homestay", location: "Falls Junction Homestay, Du Già", isHighlight: false, icon: "fa-bed" },
+			{ time: "16:30 - 16:40", type: "🚗 Di chuyển", title: "Di chuyển Homestay → Thác Du Già", location: "Falls Junction Homestay → Thác Du Già", isHighlight: false, icon: "fa-route" },
+			{ time: "16:40 - 17:30", type: "🌄 Ngắm cảnh / tắm thác", title: "Ngắm cảnh / tắm thác tại Thác Du Già", location: "Thác Du Già", isHighlight: true, icon: "fa-water" },
+			{ time: "17:30 - 19:00", type: "🏠 Nghỉ ngơi", title: "Nghỉ ngơi tại Falls Junction Homestay", location: "Falls Junction Homestay", isHighlight: false, icon: "fa-bed" },
+			{ time: "19:00 - 20:30", type: "🍲 Ăn tối", title: "Ăn tối tại Du Già", location: "Du Già", isHighlight: false, icon: "fa-utensils" },
+			{ time: "22:00", type: "🌙 Kết thúc ngày", title: "Kết thúc ngày — Ngủ tại Du Già", location: "Falls Junction Homestay, Du Già", isHighlight: false, icon: "fa-moon" }
+		];
+
+		const day4Data = [
+			{ time: "06:00", type: "🚗 Khởi hành", title: "Khởi hành từ Du Già", location: "Du Già", isHighlight: false, icon: "fa-motorcycle" },
+			{ time: "06:00 - 09:30", type: "🚗 Di chuyển", title: "Di chuyển từ Du Già về TP. Hà Giang", location: "Du Già → TP. Hà Giang", isHighlight: false, icon: "fa-route" },
+			{ time: "06:00 - 06:30", type: "🌄 Ngắm cảnh", title: "Vườn Quốc Gia Du Già", location: "Vườn Quốc Gia Du Già", isHighlight: true, icon: "fa-tree" },
+			{ time: "06:00 - 06:30", type: "🌄 Ngắm cảnh", title: "Đèo gió Minh Sơn", location: "Đèo gió Minh Sơn", isHighlight: true, icon: "fa-wind" },
+			{ time: "06:30 - 07:30", type: "🚗 Di chuyển", title: "Bắc Giáp", location: "Bắc Giáp", isHighlight: false, icon: "fa-route" },
+			{ time: "07:30 - 07:45", type: "🚗 Di chuyển", title: "Quốc lộ 34", location: "Quốc lộ 34", isHighlight: false, icon: "fa-road" },
+			{ time: "07:45 - 08:15", type: "📸 Check-in", title: "P'apiu Resort, con đường thổ cẩm", location: "P'apiu Resort", isHighlight: false, icon: "fa-camera" },
+			{ time: "08:15 - 08:30", type: "⏸️ Nghỉ chân", title: "Rest stop Ha Giang Loop", location: "Rest stop Ha Giang Loop", isHighlight: false, icon: "fa-mug-hot" },
+			{ time: "08:30 - 09:00", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: false, icon: "fa-flag-checkered" },
+			{ time: "09:30 - 09:35", type: "🛵 Trả xe", title: "Trả xe máy tại điểm thuê", location: "TP. Hà Giang", isHighlight: false, icon: "fa-motorcycle" },
+			{ time: "09:35 - 09:45", type: "🚗 Di chuyển", title: "Di chuyển ra Bến xe TP Hà Giang", location: "Bến xe TP. Hà Giang", isHighlight: false, icon: "fa-bus" },
+			{ time: "09:45 - 16:00", type: "🚗 Di chuyển", title: "Xe xuất phát về hướng Hà Nội / Nội Bài", location: "TP. Hà Giang → Nội Bài", isHighlight: false, icon: "fa-bus" },
+			{ time: "16:00 - 18:00", type: "🎫 Check-in", title: "Check-in tại Sân bay Nội Bài", location: "Sân bay Nội Bài", isHighlight: false, icon: "fa-plane-departure" }
+		];
+
+        // Thông tin hình ảnh theo các Ngày
+        const dayImagesInfo = {
+            1: {
+                src: "ngay_04_12_2026.jpg",
+                fallback: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1000&q=80",
+                dateTag: "Hành Trình Ngày 1 (04/12/2026)",
+                subtitle: "TP. Hà Giang → Quản Bạ → Yên Minh → Đồng Văn",
+                title: "Cổng Trời Quản Bạ & Dốc Thẩm Mã",
+                desc: "Hành trình khám phá những con dốc huyền thoại và bản làng văn hóa độc đáo miền đá nở hoa.",
+                headerTitle: "Ngày 1: TP. Hà Giang - Yên Minh - Đồng Văn",
+                headerSub: "Thứ Sáu, ngày 04/12/2026"
+            },
+			2: {
+				src: "ngay_05_12_2026.jpeg",
+				fallback: "https://images.unsplash.com/photo-1626014903708-ec92745e6191?auto=format&fit=crop&w=1000&q=80",
+				dateTag: "Hành Trình Ngày 2 (05/12/2026)",
+				subtitle: "Đồng Văn → Lũng Cú → Mã Pí Lèng → Mèo Vạc",
+				title: "Cột cờ Lũng Cú & Điểm Cực Bắc",
+				desc: "Điểm Cột cờ Lũng Cú & Điểm Cực Bắc, Chinh phục đỉnh đèo hùng vĩ nhất Việt Nam.",
+				headerTitle: "Ngày 2: Lũng Cú - Mã Pí Lèng - Mèo Vạc",
+				headerSub: "Thứ Bảy, ngày 05/12/2026"
+			},
+            3: {
+                src: "ngay_06_12_2026.png",
+                fallback: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+                dateTag: "Hành Trình Ngày 3 (06/12/2026)",
+                subtitle: "Mèo Vạc → Mậu Duệ → Du Già",
+                title: "Mã Pí Lèng & Sông Nho Quế",
+                desc: "Chinh phục đỉnh đèo hùng vĩ nhất Việt Nam và đi thuyền trên dòng Nho Quế xanh ngọc bích.",
+                headerTitle: "Ngày 3: Mèo Vạc - Mậu Duệ - Du Già",
+                headerSub: "Chủ Nhật, ngày 06/12/2026"
+            },
+            4: {
+                src: "ngay_07_12_2026.jpeg",
+                fallback: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
+                dateTag: "Hành Trình Ngày 4 (07/12/2026)",
+                subtitle: "Du Già → Đường 195B → TP. Hà Giang",
+                title: "Trở Về Thành Phố Hà Giang",
+                desc: "Hoàn tất vòng cung Hà Giang Loop đầy tự hào và lưu giữ những kỷ niệm vô giá.",
+                headerTitle: "Ngày 4: Du Già - TP. Hà Giang (Hoàn thành)",
+                headerSub: "Thứ Hai, ngày 07/12/2026"
+            }
+        };
+
+        // Hàm Render Timeline
+        function renderTimeline(data, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            let html = '<div class="timeline-line"></div>';
+
+            data.forEach((item, index) => {
+                const isStar = item.isHighlight;
+
+                html += `
+                <div class="relative flex items-start group z-10 transition-all duration-300 hover:-translate-y-0.5">
+                    
+                    <!-- Nốt chấm Timeline (Icon Node) -->
+                    <div class="shrink-0 w-12 h-12 rounded-full border-4 ${isStar ? 'border-amber-400 bg-amber-500 text-white shadow-lg shadow-amber-500/30 ring-4 ring-amber-100' : 'border-white bg-hg-forest text-white shadow-md'} flex items-center justify-center font-bold text-sm relative z-10 transition-transform group-hover:scale-110">
+                        ${isStar ? '<i class="fa-solid fa-star text-base"></i>' : `<i class="fa-solid ${item.icon || 'fa-location-dot'} text-xs"></i>`}
+                    </div>
+
+                    <!-- Thẻ Nội Dung (Content Card) -->
+                    <div class="ml-3 sm:ml-4 flex-1">
+                        <div class="p-4 sm:p-5 rounded-2xl transition-all duration-200 border ${isStar ? 'bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-white border-amber-300 highlight-card' : 'bg-white border-gray-100 hover:border-hg-leaf/40 hover:shadow-md'}">
+                            
+                            <!-- Header thông tin thời gian & badge -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold ${isStar ? 'bg-amber-500 text-white shadow-sm' : 'bg-hg-stone text-hg-forest'}">
+                                        <i class="fa-regular fa-clock"></i> ${item.time}
+                                    </span>
+                                    <span class="text-xs font-bold text-gray-500">${item.type}</span>
+                                </div>
+
+                                ${isStar ? `
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-full border border-amber-400">
+                                        <i class="fa-solid fa-star text-amber-600"></i> ĐIỂM NHẤN
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- Tiêu đề & Địa điểm -->
+                            <h3 class="text-base sm:text-lg font-bold text-gray-900 ${isStar ? 'text-amber-950' : ''}">
+                                ${item.title}
+                            </h3>
+
+                            <div class="flex items-start gap-1.5 text-xs text-gray-600 mt-1">
+                                <i class="fa-solid fa-location-dot text-hg-terracotta mt-0.5 shrink-0"></i>
+                                <span class="font-medium">${item.location}</span>
+                            </div>
+
+                            <!-- Ghi chú nếu là điểm highlight -->
+                            ${item.note ? `
+                                <div class="mt-3 pt-2.5 border-t border-amber-200/60 text-xs text-amber-900/80 italic flex items-start gap-1.5">
+                                    <i class="fa-solid fa-quote-left text-amber-500/70 text-sm shrink-0 mt-0.5"></i>
+                                    <span>${item.note}</span>
+                                </div>
+                            ` : ''}
+
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Xử lý khi ảnh local ngay_04_12_2026.jpg lỗi hoặc chưa có sẵn
+        function handleImageError(imgElement) {
+            const currentTab = window.currentActiveTab || 1;
+            const info = dayImagesInfo[currentTab];
+            
+            // Dùng ảnh placeholder đẹp mắt từ Unsplash
+            if (imgElement.src !== info.fallback) {
+                imgElement.src = info.fallback;
+            }
+            
+            // Hiện thông báo hướng dẫn
+            const notice = document.getElementById('imageFallbackNotice');
+            if (notice) notice.classList.remove('hidden');
+        }
+
+        // Hàm chuyển tab Ngày
+        function switchTab(dayNumber) {
+            window.currentActiveTab = dayNumber;
+
+            // Update Tab Button Styles
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const timeline = document.getElementById(`timeline-day-${i}`);
+                
+                if (i === dayNumber) {
+                    btn.className = "tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-hg-forest text-white shadow-md flex items-center gap-2";
+                    if (timeline) timeline.classList.remove('hidden');
+                } else {
+                    btn.className = "tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-gray-100 text-gray-600 hover:bg-gray-200 flex items-center gap-2";
+                    if (timeline) timeline.classList.add('hidden');
+                }
+            }
+
+            // Update Image & Text bên trái
+            const info = dayImagesInfo[dayNumber];
+            const imgEl = document.getElementById('dayImage');
+            const notice = document.getElementById('imageFallbackNotice');
+            
+            if (notice) notice.classList.add('hidden'); // Reset notice
+            
+            if (imgEl) {
+                imgEl.src = info.src;
+                imgEl.alt = info.title;
+            }
+
+            document.getElementById('imgDateTag').innerText = info.dateTag;
+            document.getElementById('imgSubtitle').innerText = info.subtitle;
+            document.getElementById('imgTitle').innerText = info.title;
+            document.getElementById('imgDesc').innerText = info.desc;
+
+            // Update Main Title ở Timeline
+            document.getElementById('currentDayTitle').innerText = info.headerTitle;
+            document.getElementById('currentDaySubtitle').innerText = info.headerSub;
+        }
+
+        // Khởi tạo trang web khi tải xong
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render dữ liệu các ngày
+            renderTimeline(day1Data, 'timeline-day-1');
+            renderTimeline(day2Data, 'timeline-day-2');
+            renderTimeline(day3Data, 'timeline-day-3');
+            renderTimeline(day4Data, 'timeline-day-4');
+
+            // Set mặc định Ngày 1
+            switchTab(1);
+        });
+    </script>
+</body>
+</html>
