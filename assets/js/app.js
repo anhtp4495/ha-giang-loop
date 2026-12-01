@@ -1,223 +1,4 @@
-<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hà Giang Loop - Lịch Trình 4 Ngày 3 Đêm</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Be Vietnam Pro -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Be Vietnam Pro', 'sans-serif'],
-                    },
-                    colors: {
-                        hg: {
-                            forest: '#1B4D3E',    // Xanh lá sẫm đại ngàn
-                            leaf: '#2D6A4F',      // Xanh tươi núi rừng
-                            terracotta: '#D96B43',// Cam đất nung / gạch
-                            ochre: '#E0A96D',     // Vàng nghệ / nắng núi
-                            stone: '#F4F5F0',     // Xám đá nhẹ
-                            dark: '#1C2526',      // Đêm Đồng Văn
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Tùy chỉnh thanh cuộn đẹp mắt */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #2D6A4F;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #1B4D3E;
-        }
 
-        /* Hiệu ứng mượt cho điểm nốt Timeline */
-        .timeline-line {
-            position: absolute;
-            left: 23px;
-            top: 24px;
-            bottom: 24px;
-            width: 3px;
-            background: linear-gradient(to bottom, #2D6A4F, #D96B43, #E0A96D);
-            z-index: 0;
-        }
-
-        /* Glow effect cho highlight card */
-        .highlight-card {
-            box-shadow: 0 4px 20px -2px rgba(217, 107, 67, 0.25);
-        }
-    </style>
-</head>
-<body class="bg-hg-stone text-hg-dark font-sans antialiased selection:bg-hg-terracotta selection:text-white">
-
-    <!-- Header Header/Banner -->
-    <header class="bg-hg-forest text-white shadow-lg relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div>
-                    <div class="inline-flex items-center gap-2 bg-hg-terracotta/30 border border-hg-terracotta/50 px-3 py-1 rounded-full text-xs font-semibold text-hg-ochre mb-2">
-                        <i class="fa-solid fa-compass animate-spin" style="animation-duration: 10s;"></i> Chuyến Đi Khám Phá Hà Giang
-                    </div>
-                    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">HÀ GIANG LOOP 4N3Đ</h1>
-                    <p class="text-hg-stone/80 text-sm md:text-base mt-1">Lịch trình chi tiết khám phá Cao nguyên đá kỳ vĩ</p>
-                </div>
-                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/10 text-sm">
-                    <i class="fa-regular fa-calendar-days text-hg-ochre text-lg"></i>
-                    <div>
-                        <div class="text-xs text-white/70">Thời gian khởi hành</div>
-                        <div class="font-bold text-white">04/12/2026 - 07/12/2026</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Navigation Tabs (Ngày 1 -> Ngày 4) -->
-    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex space-x-2 sm:space-x-4 overflow-x-auto py-3 no-scrollbar" id="dayTabs">
-                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-hg-forest text-white shadow-md flex items-center gap-2">
-                    <span>Ngày 1</span>
-                    <span class="text-xs font-normal opacity-80">(04/12)</span>
-                </button>
-                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-gray-100 text-gray-600 hover:bg-gray-200 flex items-center gap-2">
-                    <span>Ngày 2</span>
-                    <span class="text-xs font-normal opacity-70">(05/12)</span>
-                </button>
-                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-gray-100 text-gray-600 hover:bg-gray-200 flex items-center gap-2">
-                    <span>Ngày 3</span>
-                    <span class="text-xs font-normal opacity-70">(06/12)</span>
-                </button>
-                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 bg-gray-100 text-gray-600 hover:bg-gray-200 flex items-center gap-2">
-                    <span>Ngày 4</span>
-                    <span class="text-xs font-normal opacity-70">(07/12)</span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-            <!-- VÙNG BÊN TRÁI: HIỂN THỊ HÌNH ẢNH CỐ ĐỊNH (4/12 Cols trên Desktop) -->
-            <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-                <div class="bg-white p-3 rounded-2xl shadow-xl border border-gray-100 relative group overflow-hidden">
-                    <div class="relative w-full h-[380px] sm:h-[450px] md:h-[500px] lg:h-[560px] rounded-xl overflow-hidden bg-gray-100">
-                        
-                        <!-- Tag <img> chính theo yêu cầu -->
-                        <img 
-                            id="dayImage"
-                            src="ngay_04_12_2026.jpg" 
-                            alt="Hình ảnh lịch trình Hà Giang Ngày 04/12/2026" 
-                            class="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
-                            onerror="handleImageError(this)"
-                        />
-
-                        <!-- Overlay gradient mượt cho ảnh -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
-
-                        <!-- Badge ngày trên ảnh -->
-                        <div class="absolute top-4 left-4 bg-hg-forest/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow border border-white/20 flex items-center gap-1.5">
-                            <i class="fa-solid fa-location-dot text-hg-ochre"></i>
-                            <span id="imgDateTag">Hành Trình Ngày 1 (04/12/2026)</span>
-                        </div>
-
-                        <!-- Caption bên dưới ảnh -->
-                        <div class="absolute bottom-4 left-4 right-4 text-white">
-                            <div class="text-xs uppercase tracking-wider font-semibold text-hg-ochre mb-1" id="imgSubtitle">TP. Hà Giang → Quản Bạ → Yên Minh → Đồng Văn</div>
-                            <h2 class="text-xl font-bold leading-tight drop-shadow-md" id="imgTitle">Cổng Trời Quản Bạ & Dốc Thẩm Mã</h2>
-                            <p class="text-xs text-white/80 mt-1 line-clamp-2" id="imgDesc">Hành trình khám phá những con dốc huyền thoại và bản làng văn hóa độc đáo miền đá nở hoa.</p>
-                        </div>
-                    </div>
-
-                    <!-- Thông báo Fallback khi chưa có file ngay_04_12_2026.jpg local -->
-                    <div id="imageFallbackNotice" class="hidden mt-3 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 flex items-start gap-2">
-                        <i class="fa-solid fa-circle-info text-amber-600 mt-0.5 shrink-0"></i>
-                        <div>
-                            <strong>Đã kích hoạt ảnh đại diện minh họa!</strong> Để hiển thị ảnh cá nhân của bạn, hãy đặt file ảnh tên <code class="bg-amber-100 px-1 py-0.5 rounded text-amber-900 font-mono">ngay_04_12_2026.jpg</code> chung thư mục với file HTML này.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Thống kê nhanh / Card phụ -->
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 grid grid-cols-3 gap-2 text-center text-xs">
-                    <div class="p-2 bg-hg-stone rounded-xl">
-                        <div class="text-gray-500 mb-1">Quãng đường</div>
-                        <div class="font-bold text-hg-forest text-sm">~150 KM</div>
-                    </div>
-                    <div class="p-2 bg-hg-stone rounded-xl">
-                        <div class="text-gray-500 mb-1">Điểm dừng</div>
-                        <div class="font-bold text-hg-terracotta text-sm">14 Điểm</div>
-                    </div>
-                    <div class="p-2 bg-hg-stone rounded-xl">
-                        <div class="text-gray-500 mb-1">Điểm nhấn ⭐</div>
-                        <div class="font-bold text-amber-600 text-sm">6 Check-in</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VÙNG BÊN PHẢI: TIMELINE LỊCH TRÌNH CHI TIẾT (7/12 Cols trên Desktop) -->
-            <div class="lg:col-span-7">
-
-                <!-- Tiêu đề ngày chính -->
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <div class="text-xs font-bold text-hg-terracotta uppercase tracking-wider">Chặng Lịch Trình</div>
-                        <h2 class="text-2xl font-extrabold text-hg-dark" id="currentDayTitle">Ngày 1: TP. Hà Giang - Yên Minh - Đồng Văn</h2>
-                        <p class="text-xs text-gray-500 mt-1" id="currentDaySubtitle">Thứ Sáu, ngày 04/12/2026</p>
-                    </div>
-                    <div class="flex items-center gap-2 text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-lg w-fit">
-                        <i class="fa-solid fa-sun text-amber-500"></i> Hoàng hôn: 17:15
-                    </div>
-                </div>
-
-                <!-- Container chứa Timeline Ngày 1 -->
-                <div id="timeline-day-1" class="day-timeline relative pl-2 sm:pl-4 space-y-4">
-                    <div class="timeline-line"></div>
-                    <!-- Các mốc thời gian sẽ được nạp bằng JavaScript -->
-                </div>
-
-                <!-- Placeholder Container cho các ngày 2, 3, 4 (Được generate bằng JS) -->
-                <div id="timeline-day-2" class="day-timeline relative pl-2 sm:pl-4 space-y-4 hidden"></div>
-                <div id="timeline-day-3" class="day-timeline relative pl-2 sm:pl-4 space-y-4 hidden"></div>
-                <div id="timeline-day-4" class="day-timeline relative pl-2 sm:pl-4 space-y-4 hidden"></div>
-
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-hg-dark text-white/60 py-8 mt-12 border-t border-gray-800 text-center text-xs">
-        <div class="max-w-7xl mx-auto px-4">
-            <p class="font-medium text-white/80">Hà Giang Loop Tour 2026 • Chúc bạn có một chuyến đi an toàn & tràn ngập niềm vui!</p>
-            <p class="mt-2 text-gray-400">Giao diện responsive tương thích mọi thiết bị (Mobile, Tablet, Laptop)</p>
-        </div>
-    </footer>
-
-    <!-- JAVASCRIPT XỬ LÝ DỮ LIỆU & GIAO DIỆN -->
-    <script>
         // Dữ liệu Lịch trình Ngày 1 chuẩn từ yêu cầu
         const day1Data = [
             { time: "07:30", type: "🚗 Khởi hành", title: "Khởi hành chuyến đi", location: "TP. Hà Giang", isHighlight: false, icon: "fa-car" },
@@ -325,7 +106,7 @@
         // Thông tin hình ảnh theo các Ngày
         const dayImagesInfo = {
             1: {
-                src: "ngay_04_12_2026.jpg",
+                src: "assets/images/ngay_04_12_2026.jpg",
                 fallback: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1000&q=80",
                 dateTag: "Hành Trình Ngày 1 (04/12/2026)",
                 subtitle: "TP. Hà Giang → Quản Bạ → Yên Minh → Đồng Văn",
@@ -335,7 +116,7 @@
                 headerSub: "Thứ Sáu, ngày 04/12/2026"
             },
 			2: {
-				src: "ngay_05_12_2026.jpeg",
+				src: "assets/images/ngay_05_12_2026.jpeg",
 				fallback: "https://images.unsplash.com/photo-1626014903708-ec92745e6191?auto=format&fit=crop&w=1000&q=80",
 				dateTag: "Hành Trình Ngày 2 (05/12/2026)",
 				subtitle: "Đồng Văn → Lũng Cú → Mã Pí Lèng → Mèo Vạc",
@@ -345,7 +126,7 @@
 				headerSub: "Thứ Bảy, ngày 05/12/2026"
 			},
             3: {
-                src: "ngay_06_12_2026.png",
+                src: "assets/images/ngay_06_12_2026.png",
                 fallback: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
                 dateTag: "Hành Trình Ngày 3 (06/12/2026)",
                 subtitle: "Mèo Vạc → Mậu Duệ → Du Già",
@@ -355,7 +136,7 @@
                 headerSub: "Chủ Nhật, ngày 06/12/2026"
             },
             4: {
-                src: "ngay_07_12_2026.jpeg",
+                src: "assets/images/ngay_07_12_2026.jpeg",
                 fallback: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
                 dateTag: "Hành Trình Ngày 4 (07/12/2026)",
                 subtitle: "Du Già → Đường 195B → TP. Hà Giang",
@@ -431,7 +212,7 @@
             container.innerHTML = html;
         }
 
-        // Xử lý khi ảnh local ngay_04_12_2026.jpg lỗi hoặc chưa có sẵn
+        // Xử lý khi ảnh local assets/images/ngay_04_12_2026.jpg lỗi hoặc chưa có sẵn
         function handleImageError(imgElement) {
             const currentTab = window.currentActiveTab || 1;
             const info = dayImagesInfo[currentTab];
@@ -497,6 +278,4 @@
             // Set mặc định Ngày 1
             switchTab(1);
         });
-    </script>
-</body>
-</html>
+    
