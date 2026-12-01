@@ -3,7 +3,7 @@
         const day1Data = [
             { time: "07:30", type: "🚗 Khởi hành", title: "Khởi hành chuyến đi", location: "TP. Hà Giang", isHighlight: false, icon: "fa-car" },
             { time: "07:30 - 07:45", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: true, icon: "fa-camera", imageUrl: "assets/images/ngay_04_12_2026.jpg" },
-            { time: "07:45 - 08:15", type: "🍜 Ăn sáng", title: "Bánh cuốn Cao Bằng", location: "TP. Hà Giang", isHighlight: false, icon: "fa-utensils" },
+            { time: "07:45 - 08:15", type: "🍜 Ăn sáng", title: "Bánh cuốn Cao Bằng", location: "TP. Hà Giang", isHighlight: false, icon: "fa-utensils", imageUrl: "assets/images/ngay_05_12_2026.jpeg" },
             { time: "08:15 - 09:15", type: "🚗 Di chuyển", title: "Di chuyển đi Quản Bạ", location: "TP. Hà Giang → Quản Bạ", isHighlight: false, icon: "fa-route" },
             { time: "09:15 - 09:30", type: "📸 Check-in", title: "Cổng Trời Quản Bạ", location: "Cổng Trời Quản Bạ", isHighlight: true, icon: "fa-mountain-sun", note: "Điểm ngắm nhìn toàn cảnh thung lũng Quản Bạ tuyệt đẹp từ trên cao." },
             { time: "09:30 - 09:45", type: "🚗 Di chuyển", title: "Di chuyển đi Núi Đôi", location: "Cổng Trời Quản Bạ → Núi Đôi Cô Tiên", isHighlight: false, icon: "fa-route" },
