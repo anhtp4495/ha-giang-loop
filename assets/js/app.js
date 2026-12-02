@@ -6,15 +6,21 @@ const day1Data = [
         time: "07:30 - 07:45", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: true, icon: "fa-camera",
         imageFolder: "assets/images/d1_cot_moc_so_0",
     },
-    { time: "09:15 - 09:30", type: "📸 Check-in", title: "Cổng Trời Quản Bạ", location: "Cổng Trời Quản Bạ", isHighlight: false, icon: "fa-mountain-sun", note: "Điểm ngắm nhìn toàn cảnh thung lũng Quản Bạ tuyệt đẹp từ trên cao.", imageUrl: "assets/images/cong_troi_quan_ba.jpg" },
-    { time: "09:45 - 10:00", type: "📸 Check-in", title: "Núi đôi Cô Tiên", location: "Núi đôi Cô Tiên", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/nui_doi_co_tien.jpg" },
+    {
+        time: "09:15 - 09:30", type: "📸 Check-in", title: "Cổng Trời Quản Bạ", location: "Cổng Trời Quản Bạ", isHighlight: false, icon: "fa-mountain-sun", note: "Điểm ngắm nhìn toàn cảnh thung lũng Quản Bạ tuyệt đẹp từ trên cao.",
+        imageFolder: "assets/images/d1_cong_troi_quan_ba",
+    },
+    {
+        time: "09:45 - 10:00", type: "📸 Check-in", title: "Núi đôi Cô Tiên", location: "Núi đôi Cô Tiên", isHighlight: false, icon: "fa-camera",
+        imageFolder: "assets/images/d1_nui_doi_co_tien"
+    },
     {
         time: "10:30 - 10:50", type: "📸 Check-in", title: "Cây Cô Đơn Cán Tỷ", location: "Cây Cô Đơn Cán Tỷ", isHighlight: true, icon: "fa-tree", note: "Cây nghiến cổ thụ mọc đơn độc bên vách đá hoành tráng.",
         imageFolder: "assets/images/d1_cay_co_don_can_ty"
     },
     {
         time: "11:45 - 12:00", type: "📸 Check-in", title: "Cánh đồng hoa tam giác mạch", location: "Yên Minh", isHighlight: false, icon: "fa-spa",
-        imageUrl: "https://i1-dulich.vnecdn.net/2023/08/15/cat-3899-1692118618.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=K3uGd3b6fTbtOnal3kLlNQ"
+        imageFolder: "assets/images/d1_tam_giac_mach"
     },
     { time: "12:00 - 13:00", type: "🍜 Ăn trưa + nghỉ ngơi", title: "Nghỉ ngơi và ăn trưa", location: "Thị trấn Yên Minh", isHighlight: false, icon: "fa-utensils" },
     {
@@ -39,12 +45,24 @@ const day1Data = [
     },
     {
         time: "17:30 - 18:00", type: "📸 Check-in", title: "Cao nguyên đá Đồng Văn", location: "Cao nguyên đá Đồng Văn", isHighlight: false, icon: "fa-cloud-sun",
-        imageUrl: "https://baohagiang.vn/file/4028eaa4679b32c401679c0c74382a7e/4028eaa57cfdf90f017cfeb6ffe1248e/082022/dsc02233_20220815150644.jpg"
+        imageFolder: "assets/images/d1_cao_nguyen_da_dong_van"
     },
-    { time: "18:00 - 19:00", type: "🏠 Nhận phòng", title: "Check-in Homestay", location: "Maison de Hill Home", isHighlight: false, icon: "fa-bed", note: "Nghỉ ngơi và hồi phục sức khỏe sau ngày dài di chuyển.", imageUrl: "assets/images/Maison_de_Hill_Home.jpg" },
-    { time: "19:00 - 20:30", type: "🍲 Ăn tối", title: "Lẩu gà đen", location: "Giàng Quán", isHighlight: false, icon: "fa-bowl-food", imageUrl: "assets/images/lau_ga_den_tay_bac.jpg" },
-    { time: "20:30 - 22:00", type: "📸 Check-in", title: "Tham quan Phố cổ Đồng Văn", location: "Phố cổ Đồng Văn", isHighlight: true, icon: "fa-store", imageUrl: "https://i1-dulich.vnecdn.net/2023/08/15/phoco3-4531-1692085762.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=aG2hdUX-tZ6fNqHOJ5Sr5g" },
-    { time: "19:00 - 20:30", type: "🍲 Ăn vặt", title: "Thắng dền", location: "Giàng Quán", isHighlight: false, icon: "fa-bowl-food", imageUrl: "assets/images/lau_ga_den_tay_bac.jpg" },
+    {
+        time: "18:00 - 19:00", type: "🏠 Nhận phòng", title: "Check-in Homestay", location: "Maison de Hill Home", isHighlight: false, icon: "fa-bed", note: "Nghỉ ngơi và hồi phục sức khỏe sau ngày dài di chuyển.",
+        imageUrl: "assets/images/Maison_de_Hill_Home.jpg"
+    },
+    {
+        time: "19:00 - 20:30", type: "🍲 Ăn tối", title: "Lẩu gà đen", location: "Giàng Quán", isHighlight: false, icon: "fa-bowl-food",
+        imageUrl: "assets/images/lau_ga_den_tay_bac.jpg"
+    },
+    {
+        time: "20:30 - 22:00", type: "📸 Check-in", title: "Tham quan Phố cổ Đồng Văn", location: "Phố cổ Đồng Văn", isHighlight: true, icon: "fa-store",
+        imageFolder: "assets/images/d1_pho_co_dong_van"
+    },
+    {
+        time: "19:00 - 20:30", type: "🍲 Ăn vặt", title: "Thắng dền", location: "Giàng Quán", isHighlight: false, icon: "fa-bowl-food",
+        imageFolder: "assets/images/d1_thang_den"
+    },
     { time: "22:00", type: "🌙 Kết thúc ngày", title: "Nghỉ đêm", location: "Maison de Hill Home", isHighlight: false, icon: "fa-moon" }
 ];
 
