@@ -210,6 +210,12 @@
             const imgEl = document.getElementById('dayImage');
             if (!imgEl || galleryImages.length === 0) return;
             imgEl.src = galleryImages[galleryIndex];
+            const zoomOverlay = document.getElementById('imageZoomOverlay');
+            const zoomedImage = document.getElementById('zoomedImage');
+            if (zoomOverlay && !zoomOverlay.classList.contains('hidden') && zoomedImage) {
+                zoomedImage.src = galleryImages[galleryIndex];
+                zoomedImage.alt = imgEl.alt || 'Ảnh phóng to';
+            }
             const hasMultiple = galleryImages.length > 1;
             const prev = document.getElementById('imagePrev');
             const next = document.getElementById('imageNext');
@@ -222,6 +228,18 @@
             if (counter) {
                 counter.textContent = (galleryIndex + 1) + '/' + galleryImages.length;
                 counter.classList.toggle('hidden', !hasMultiple);
+            }
+            const zoomPrev = document.getElementById('zoomImagePrev');
+            const zoomNext = document.getElementById('zoomImageNext');
+            const zoomCounter = document.getElementById('zoomImageCounter');
+            [zoomPrev, zoomNext].forEach(button => {
+                if (!button) return;
+                button.classList.toggle('hidden', !hasMultiple);
+                button.classList.toggle('flex', hasMultiple);
+            });
+            if (zoomCounter) {
+                zoomCounter.textContent = (galleryIndex + 1) + '/' + galleryImages.length;
+                zoomCounter.classList.toggle('hidden', !hasMultiple);
             }
         }
 
