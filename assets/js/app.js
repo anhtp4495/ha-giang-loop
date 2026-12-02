@@ -300,26 +300,45 @@ async function loadFolderImages(folderPath) {
 
     // For each number, prefer JPG; if absent, load HEIC and convert it to JPG in the browser.
     for (let index = 1; index <= 100; index++) {
-        const jpgPath = `${folder}${index}.jpg`;
-        const jpgExists = await new Promise(resolve => {
-            const probe = new Image();
-            probe.onload = () => resolve(true);
-            probe.onerror = () => resolve(false);
-            probe.src = jpgPath;
-        });
+        const jpgCandidates = [
+            `${folder}${index}.jpg`,
+            `${folder}${index}.JPG`
+        ];
+        let jpgPath = null;
 
-        if (jpgExists) {
+        for (const candidate of jpgCandidates) {
+            const jpgExists = await new Promise(resolve => {
+                const probe = new Image();
+                probe.onload = () => resolve(true);
+                probe.onerror = () => resolve(false);
+                probe.src = candidate;
+            });
+            if (jpgExists) {
+                jpgPath = candidate;
+                break;
+            }
+        }
+
+        if (jpgPath) {
             images.push(jpgPath);
             continue;
         }
 
-        const heicPath = `${folder}${index}.heic`;
+        const heicCandidates = [
+            `${folder}${index}.heic`,
+            `${folder}${index}.HEIC`
+        ];
+        let convertedImage = null;
+
         try {
-            const convertedImage = await loadHeicImage(heicPath);
+            for (const candidate of heicCandidates) {
+                convertedImage = await loadHeicImage(candidate);
+                if (convertedImage) break;
+            }
             if (!convertedImage) break;
             images.push(convertedImage);
         } catch (error) {
-            console.error(`Không thể tải/chuyển đổi ảnh ${heicPath}:`, error);
+            console.error(`Không thể tải/chuyển đổi ảnh số ${index} trong thư mục ${folder}:`, error);
             break;
         }
     }
