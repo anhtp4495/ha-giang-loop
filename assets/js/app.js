@@ -4,7 +4,7 @@ const day1Data = [
     { time: "07:30", type: "🚗 Khởi hành", title: "Khởi hành chuyến đi", location: "TP. Hà Giang", isHighlight: false, icon: "fa-car" },
     {
         time: "07:30 - 07:45", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: true, icon: "fa-camera",
-        imageFolder: "assets/images/cot_moc_so_0",
+        imageFolder: "assets/images/d1_cot_moc_so_0",
     },
     { time: "09:15 - 09:30", type: "📸 Check-in", title: "Cổng Trời Quản Bạ", location: "Cổng Trời Quản Bạ", isHighlight: false, icon: "fa-mountain-sun", note: "Điểm ngắm nhìn toàn cảnh thung lũng Quản Bạ tuyệt đẹp từ trên cao.", imageUrl: "assets/images/cong_troi_quan_ba.jpg" },
     { time: "09:45 - 10:00", type: "📸 Check-in", title: "Núi đôi Cô Tiên", location: "Núi đôi Cô Tiên", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/nui_doi_co_tien.jpg" },
