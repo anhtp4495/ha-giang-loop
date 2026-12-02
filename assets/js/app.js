@@ -262,22 +262,56 @@ function handleGalleryTouchEnd(event) {
     if (Math.abs(deltaX) >= 40) changeGalleryImage(deltaX < 0 ? 1 : -1);
 }
 
+const convertedHeicUrls = new Set();
+
+async function loadHeicImage(imagePath) {
+    const response = await fetch(imagePath);
+    if (!response.ok) return null;
+
+    if (typeof window.heic2any !== 'function') {
+        throw new Error('Thư viện chuyển đổi HEIC chưa được tải.');
+    }
+
+    const heicBlob = await response.blob();
+    const convertedBlob = await window.heic2any({
+        blob: heicBlob,
+        toType: 'image/jpeg',
+        quality: 0.92
+    });
+    const jpegBlob = Array.isArray(convertedBlob) ? convertedBlob[0] : convertedBlob;
+    const objectUrl = URL.createObjectURL(jpegBlob);
+    convertedHeicUrls.add(objectUrl);
+    return objectUrl;
+}
+
 async function loadFolderImages(folderPath) {
     const folder = folderPath.endsWith('/') ? folderPath : folderPath + '/';
     const images = [];
 
-    // Load 1.jpg, 2.jpg, 3.jpg... and stop at the first missing file.
+    // For each number, prefer JPG; if absent, load HEIC and convert it to JPG in the browser.
     for (let index = 1; index <= 100; index++) {
-        const imagePath = `${folder}${index}.jpg`;
-        const exists = await new Promise(resolve => {
+        const jpgPath = `${folder}${index}.jpg`;
+        const jpgExists = await new Promise(resolve => {
             const probe = new Image();
             probe.onload = () => resolve(true);
             probe.onerror = () => resolve(false);
-            probe.src = imagePath;
+            probe.src = jpgPath;
         });
 
-        if (!exists) break;
-        images.push(imagePath);
+        if (jpgExists) {
+            images.push(jpgPath);
+            continue;
+        }
+
+        const heicPath = `${folder}${index}.heic`;
+        try {
+            const convertedImage = await loadHeicImage(heicPath);
+            if (!convertedImage) break;
+            images.push(convertedImage);
+        } catch (error) {
+            console.error(`Không thể tải/chuyển đổi ảnh ${heicPath}:`, error);
+            break;
+        }
     }
 
     return images;
