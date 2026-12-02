@@ -151,7 +151,7 @@ function renderTimeline(data, containerId) {
 
                     <!-- Thẻ Nội Dung (Content Card) -->
                     <div class="ml-3 sm:ml-4 flex-1">
-                        <div class="p-4 sm:p-5 rounded-2xl transition-all duration-200 border ${isStar ? 'bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-white border-amber-300 highlight-card' : 'bg-white border-gray-100 hover:border-hg-leaf/40 hover:shadow-md'} ${hasImages ? 'cursor-pointer hover:ring-2 hover:ring-hg-leaf/40' : ''}" ${item.imageUrl ? `role="button" tabindex="0" title="Nhấn để xem ảnh địa điểm" onclick='showTimelineImage(${imageArgument})' onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showTimelineImage(${imageArgument}); }"` : ""}>
+                        <div class="p-4 sm:p-5 rounded-2xl transition-all duration-200 border ${isStar ? 'bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-white border-amber-300 highlight-card' : 'bg-white border-gray-100 hover:border-hg-leaf/40 hover:shadow-md'} ${hasImages ? 'cursor-pointer hover:ring-2 hover:ring-hg-leaf/40' : ''}" ${hasImages ? `role="button" tabindex="0" title="Nhấn để xem ảnh địa điểm" onclick='showTimelineImage(${imageArgument})' onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showTimelineImage(${imageArgument}); }"` : ""}>
                             
                             <!-- Header thông tin thời gian & badge -->
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
