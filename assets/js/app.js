@@ -203,7 +203,17 @@ let galleryIndex = 0;
 let galleryTouchStartX = null;
 
 function setGallery(images) {
-    galleryImages = (Array.isArray(images) ? images : [images]).filter(Boolean);
+    const nextImages = (Array.isArray(images) ? images : [images]).filter(Boolean);
+
+    // Release temporary URLs from the previous gallery to avoid retaining converted HEIC files in memory.
+    convertedHeicUrls.forEach(url => {
+        if (!nextImages.includes(url)) {
+            URL.revokeObjectURL(url);
+            convertedHeicUrls.delete(url);
+        }
+    });
+
+    galleryImages = nextImages;
     galleryIndex = 0;
     renderGalleryImage();
 }
