@@ -31,14 +31,21 @@ const day1Data = [
 
 // Dữ liệu mẫu mở rộng cho Ngày 2, 3, 4
 const day2Data = [
-    { time: "07:00", type: "🚗 Khởi hành", title: "Khởi hành từ Đồng Văn", location: "Đồng Văn", isHighlight: false, note: "Gửi hành lý lại, đi Lũng Cú trưa quay về nhận",icon: "fa-motorcycle" },
+    { time: "07:00", type: "🚗 Khởi hành", title: "Khởi hành từ Đồng Văn", location: "Đồng Văn", isHighlight: false, note: "Gửi hành lý lại, đi Lũng Cú trưa quay về nhận", icon: "fa-motorcycle" },
     { time: "08:00 - 08:30", type: "📸 Check-in", title: "Cột cờ Lũng Cú", location: "Lũng Cú, Đồng Văn", isHighlight: true, icon: "fa-flag", imageUrl: "assets/images/ngay_05_12_2026.jpeg" },
     { time: "08:45 - 09:15", type: "📸 Check-in", title: "Điểm cực bắc Việt Nam", location: "Điểm cực bắc Việt Nam", isHighlight: true, icon: "fa-compass", imageUrl: "assets/images/diem_cuc_bac.jpg" },
-    { time: "09:15 - 09:45", type: "📸 Check-in", title: "Lô Lô Chải", location: "Lô Lô Chải", isHighlight: false, icon: "fa-route", imageUrl: "assets/images/lo_lo_chai.jpg" },
+    {
+        time: "09:15 - 09:45", type: "📸 Check-in", title: "Lô Lô Chải", location: "Lô Lô Chải", isHighlight: false, icon: "fa-route",
+        imageUrl:
+            [
+                "assets/images/lo_lo_chai.jpg",
+                "assets/images/lo_lo_chai_1.png",
+            ]
+    },
     { time: "09:45 - 10:45", type: "📸 Check-in", title: "Tả Gia Khâu", location: "Tả Gia Khâu", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/ta_gia_khau.jpg" },
     { time: "11:15 - 11:30", type: "📸 Check-in", title: "Chạm Lũng Cú", location: "Chạm Lũng Cú", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/cham_lung_cu.jpg" },
     { time: "11:45 - 12:00", type: "🌄 Ngắm cảnh", title: "Điểm ngắm toàn cảnh Khia Lía", location: "Khia Lía", isHighlight: false, icon: "fa-mountain", imageUrl: "assets/images/khe_lia.webp" },
-    { time: "12:15 - 12:30", type: "🏠 Trả phòng", title: "Trả phòng Maison de Hill Home", location: "Maison de Hill Home", isHighlight: false,  icon: "fa-bed", imageUrl: "assets/images/Maison_de_Hill_Home.jpg" },
+    { time: "12:15 - 12:30", type: "🏠 Trả phòng", title: "Trả phòng Maison de Hill Home", location: "Maison de Hill Home", isHighlight: false, icon: "fa-bed", imageUrl: "assets/images/Maison_de_Hill_Home.jpg" },
     { time: "12:30 - 14:30", type: "🍱 Ăn trưa", title: "Ăn trưa và nghỉ ngơi", location: "Đồng Văn", isHighlight: false, icon: "fa-utensils" },
     { time: "15:30 - 16:00", type: "📸 Check-in", title: "Mỏm đá rồng A Páo", location: "Mỏm đá rồng A Páo, Mã Pì Lèng", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/mon_da_rong_a_Pao.png" },
     { time: "16:10 - 16:30", type: "📸 Check-in", title: "Đài tưởng niệm Con đường Hạnh Phúc", location: "Trạm Thông tin Mèo Vạc, Mã Pì Lèng", isHighlight: true, icon: "fa-monument" },
