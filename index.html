@@ -92,16 +92,19 @@
             <!-- VÙNG BÊN TRÁI: HIỂN THỊ HÌNH ẢNH CỐ ĐỊNH (4/12 Cols trên Desktop) -->
             <div class="lg:col-span-5 sticky top-[4.5rem] z-30 lg:top-24 space-y-4">
                 <div class="bg-white p-3 rounded-2xl shadow-xl border border-gray-100 relative group overflow-hidden">
-                    <div class="relative w-full h-[220px] sm:h-[280px] md:h-[500px] lg:h-[560px] rounded-xl overflow-hidden bg-gray-100">
+                    <div id="imageViewer" class="relative w-full h-[220px] sm:h-[280px] md:h-[500px] lg:h-[560px] rounded-xl overflow-hidden bg-gray-100">
                         
                         <!-- Tag <img> chính theo yêu cầu -->
                         <img 
                             id="dayImage"
                             src="assets/images/ngay_04_12_2026.jpg" 
                             alt="Hình ảnh lịch trình Hà Giang Ngày 04/12/2026" 
-                            class="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                            class="w-full h-full object-cover rounded-xl transition-transform duration-300"
                             onerror="handleImageError(this)"
                         />
+                        <button id="imagePrev" type="button" onclick="event.stopPropagation(); changeGalleryImage(-1)" aria-label="Ảnh trước" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 text-white items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button id="imageNext" type="button" onclick="event.stopPropagation(); changeGalleryImage(1)" aria-label="Ảnh tiếp theo" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 text-white items-center justify-center"><i class="fa-solid fa-chevron-right"></i></button>
+                        <div id="imageCounter" class="hidden absolute top-2 right-2 rounded-full bg-black/55 px-2 py-1 text-xs font-semibold text-white">1/1</div>
 
                         <!-- Overlay gradient mượt cho ảnh -->
                         <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
