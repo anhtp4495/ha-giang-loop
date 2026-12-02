@@ -136,8 +136,10 @@ function renderTimeline(data, containerId) {
     data.forEach((item, index) => {
         const isStar = item.isHighlight;
         const itemImages = item.imageUrl ? (Array.isArray(item.imageUrl) ? item.imageUrl : [item.imageUrl]) : [];
-        const hasImages = itemImages.length > 0;
-        const imageArgument = JSON.stringify(itemImages);
+        const hasImages = itemImages.length > 0 || Boolean(item.imageFolder);
+        const imageArgument = JSON.stringify(item.imageFolder
+            ? { imageFolder: item.imageFolder }
+            : itemImages);
 
         html += `
                 <div class="relative flex items-start group z-10 transition-all duration-300 hover:-translate-y-0.5">
@@ -258,9 +260,38 @@ function handleGalleryTouchEnd(event) {
     if (Math.abs(deltaX) >= 40) changeGalleryImage(deltaX < 0 ? 1 : -1);
 }
 
-function showTimelineImage(imageUrls) {
-    if (!imageUrls) return;
-    setGallery(imageUrls);
+async function loadFolderImages(folderPath) {
+    const folder = folderPath.endsWith('/') ? folderPath : folderPath + '/';
+    const images = [];
+
+    // Load 1.jpg, 2.jpg, 3.jpg... and stop at the first missing file.
+    for (let index = 1; index <= 100; index++) {
+        const imagePath = `${folder}${index}.jpg`;
+        const exists = await new Promise(resolve => {
+            const probe = new Image();
+            probe.onload = () => resolve(true);
+            probe.onerror = () => resolve(false);
+            probe.src = imagePath;
+        });
+
+        if (!exists) break;
+        images.push(imagePath);
+    }
+
+    return images;
+}
+
+async function showTimelineImage(imageSource) {
+    if (!imageSource) return;
+
+    let images = imageSource;
+    if (!Array.isArray(imageSource) && typeof imageSource === 'object' && imageSource.imageFolder) {
+        images = await loadFolderImages(imageSource.imageFolder);
+    }
+
+    if (!images || (Array.isArray(images) && images.length === 0)) return;
+
+    setGallery(images);
     const notice = document.getElementById('imageFallbackNotice');
     if (notice) notice.classList.add('hidden');
 }
