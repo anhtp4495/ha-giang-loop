@@ -92,28 +92,32 @@
             <!-- VÙNG BÊN TRÁI: HIỂN THỊ HÌNH ẢNH CỐ ĐỊNH (4/12 Cols trên Desktop) -->
             <div class="lg:col-span-5 sticky top-[4.5rem] z-30 lg:top-24 space-y-4">
                 <div class="bg-white p-3 rounded-2xl shadow-xl border border-gray-100 relative group overflow-hidden">
-                    <div class="relative w-full h-[220px] sm:h-[280px] md:h-[500px] lg:h-[560px] rounded-xl overflow-hidden bg-gray-100">
+                    <div id="imageViewer" class="relative w-full h-[220px] sm:h-[280px] md:h-[500px] lg:h-[560px] rounded-xl overflow-hidden bg-gray-100">
                         
                         <!-- Tag <img> chính theo yêu cầu -->
                         <img 
                             id="dayImage"
                             src="assets/images/ngay_04_12_2026.jpg" 
                             alt="Hình ảnh lịch trình Hà Giang Ngày 04/12/2026" 
-                            class="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                            class="w-full h-full object-cover rounded-xl transition-transform duration-300"
                             onerror="handleImageError(this)"
                         />
+                        <button id="imageZoom" type="button" onclick="event.stopPropagation(); openImageZoom()" aria-label="Phóng to ảnh" title="Phóng to ảnh" class="absolute z-20 top-2 right-2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-expand"></i></button>
+                        <button id="imagePrev" type="button" onclick="event.stopPropagation(); changeGalleryImage(-1)" aria-label="Ảnh trước" class="hidden absolute z-20 left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white items-center justify-center cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button id="imageNext" type="button" onclick="event.stopPropagation(); changeGalleryImage(1)" aria-label="Ảnh tiếp theo" class="hidden absolute z-20 right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white items-center justify-center cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button>
+                        <div id="imageCounter" class="hidden absolute z-20 bottom-16 sm:bottom-24 right-2 rounded-full bg-black/55 px-2 py-1 text-xs font-semibold text-white">1/1</div>
 
                         <!-- Overlay gradient mượt cho ảnh -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                        <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
 
                         <!-- Badge ngày trên ảnh -->
-                        <div class="absolute top-2 left-2 sm:top-4 sm:left-4 max-w-[calc(100%-1rem)] bg-hg-forest/90 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg shadow border border-white/20 flex items-center gap-1.5">
+                        <div class="absolute z-10 top-2 left-2 sm:top-4 sm:left-4 max-w-[calc(100%-1rem)] bg-hg-forest/90 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg shadow border border-white/20 flex items-center gap-1.5">
                             <i class="fa-solid fa-location-dot text-hg-ochre"></i>
                             <span id="imgDateTag">Hành Trình Ngày 1 (04/12/2026)</span>
                         </div>
 
                         <!-- Caption bên dưới ảnh -->
-                        <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-white">
+                        <div class="absolute z-10 bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-white">
                             <div class="hidden sm:block text-xs uppercase tracking-wider font-semibold text-hg-ochre mb-1" id="imgSubtitle">TP. Hà Giang → Quản Bạ → Yên Minh → Đồng Văn</div>
                             <h2 class="text-base sm:text-xl font-bold leading-tight drop-shadow-md line-clamp-2" id="imgTitle">Cổng Trời Quản Bạ & Dốc Thẩm Mã</h2>
                             <p class="hidden sm:block text-xs text-white/80 mt-1 line-clamp-2" id="imgDesc">Hành trình khám phá những con dốc huyền thoại và bản làng văn hóa độc đáo miền đá nở hoa.</p>
@@ -176,6 +180,22 @@
 
         </div>
     </main>
+
+
+    <!-- Image zoom overlay -->
+    <div id="imageZoomOverlay" class="hidden fixed inset-0 z-[100] bg-black/95 p-3 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Ảnh phóng to" onclick="closeImageZoom()">
+        <button type="button" onclick="event.stopPropagation(); closeImageZoom()" aria-label="Đóng ảnh phóng to" class="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button id="zoomImagePrev" type="button" onclick="event.stopPropagation(); changeGalleryImage(-1)" aria-label="Ảnh trước" class="hidden absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center text-lg">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button id="zoomImageNext" type="button" onclick="event.stopPropagation(); changeGalleryImage(1)" aria-label="Ảnh tiếp theo" class="hidden absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center text-lg">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <img id="zoomedImage" src="" alt="Ảnh phóng to" class="max-w-full max-h-full object-contain select-none" onclick="event.stopPropagation()">
+        <div id="zoomImageCounter" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-10 rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold text-white">1/1</div>
+    </div>
 
     <!-- Footer -->
     <footer class="bg-hg-dark text-white/60 py-8 mt-12 border-t border-gray-800 text-center text-xs">
