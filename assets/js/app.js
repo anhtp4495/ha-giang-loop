@@ -4,23 +4,18 @@ const day1Data = [
     { time: "07:30", type: "🚗 Khởi hành", title: "Khởi hành chuyến đi", location: "TP. Hà Giang", isHighlight: false, icon: "fa-car" },
     {
         time: "07:30 - 07:45", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: true, icon: "fa-camera",
-        imageUrl:
-            [
-                "assets/images/cot_moc_so_0.webp",
-                "assets/images/cot_moc_so_0_1.jpg",
-                "assets/images/cot_moc_so_0_2.jpg"
-            ]
+        imageFolder: "assets/images/cot_moc_so_0",
     },
-    { time: "09:15 - 09:30", type: "📸 Check-in", title: "Cổng Trời Quản Bạ", location: "Cổng Trời Quản Bạ", isHighlight: false, icon: "fa-mountain-sun", note: "Điểm ngắm nhìn toàn cảnh thung lũng Quản Bạ tuyệt đẹp từ trên cao.", imageUrl: "assets/images/cong_troi_quan_ba.png" },
-    { time: "09:45 - 10:00", type: "📸 Check-in", title: "Núi đôi Cô Tiên", location: "Núi đôi Cô Tiên", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/nui_doi_co_tien.jpeg" },
+    { time: "09:15 - 09:30", type: "📸 Check-in", title: "Cổng Trời Quản Bạ", location: "Cổng Trời Quản Bạ", isHighlight: false, icon: "fa-mountain-sun", note: "Điểm ngắm nhìn toàn cảnh thung lũng Quản Bạ tuyệt đẹp từ trên cao.", imageUrl: "assets/images/cong_troi_quan_ba.jpg" },
+    { time: "09:45 - 10:00", type: "📸 Check-in", title: "Núi đôi Cô Tiên", location: "Núi đôi Cô Tiên", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/nui_doi_co_tien.jpg" },
     { time: "10:30 - 10:50", type: "📸 Check-in", title: "Cây Cô Đơn Cán Tỷ", location: "Cây Cô Đơn Cán Tỷ", isHighlight: true, icon: "fa-tree", note: "Cây nghiến cổ thụ mọc đơn độc bên vách đá hoành tráng.", imageUrl: "assets/images/cay_co_don_can_ty.jpg" },
     { time: "11:45 - 12:00", type: "📸 Check-in", title: "Cánh đồng hoa tam giác mạch", location: "Yên Minh", isHighlight: false, icon: "fa-spa", imageUrl: "https://i1-dulich.vnecdn.net/2023/08/15/cat-3899-1692118618.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=K3uGd3b6fTbtOnal3kLlNQ" },
     { time: "12:00 - 13:00", type: "🍜 Ăn trưa + nghỉ ngơi", title: "Nghỉ ngơi và ăn trưa", location: "Thị trấn Yên Minh", isHighlight: false, icon: "fa-utensils" },
     { time: "13:30 - 13:45", type: "📸 Check-in", title: "Dốc Thẩm Mã", location: "Dốc Thẩm Mã", isHighlight: true, icon: "fa-dharmachakra", note: "Con dốc 9 tầng khúc khuỷu huyền thoại nổi tiếng nhất Hà Giang.", imageUrl: "assets/images/ngay_04_12_2026.jpg" },
     { time: "14:00 - 14:15", type: "📸 Check-in", title: "View Thuỵ Sĩ Hà Giang", location: "Dốc Chín Khoanh", isHighlight: false, icon: "fa-hill-rockslide", note: "Góc ngắm cảnh thung lũng đẹp mơ màng như khung cảnh Thụy Sĩ.", imageUrl: "assets/images/doc_9_khoanh.jpg" },
-    { time: "14:30 - 15:00", type: "📸 Check-in", title: "Phim trường 'Chuyện của Pao'", location: "Làng Sủng Là", isHighlight: false, icon: "fa-house-chimney", imageUrl: "assets/images/phim_truong_chuyen_cua_Pao.png" },
+    { time: "14:30 - 15:00", type: "📸 Check-in", title: "Phim trường 'Chuyện của Pao'", location: "Làng Sủng Là", isHighlight: false, icon: "fa-house-chimney", imageUrl: "assets/images/phim_truong_chuyen_cua_Pao.jpg" },
     { time: "15:45 - 16:15", type: "🌄 Ngắm cảnh và cafe", title: "Làng Gỗ Cổ Lao Xá", location: "Làng Gỗ Cổ Lao Xá", isHighlight: true, icon: "fa-mug-hot", note: "Thưởng thức cafe không gian yên bình trong ngôi làng cổ người H'Mông.", imageUrl: "assets/images/ban_lao_xa.jpg" },
-    { time: "16:15 - 16:30", type: "📸 Check-in", title: "Cây cô cô", location: "Lao Xá", isHighlight: false, icon: "fa-tree", imageUrl: "assets/images/cay_co_co_lao_sa.png" },
+    { time: "16:15 - 16:30", type: "📸 Check-in", title: "Cây cô cô", location: "Lao Xá", isHighlight: false, icon: "fa-tree", imageUrl: "assets/images/cay_co_co_lao_sa.jpg" },
     { time: "17:30 - 18:00", type: "📸 Check-in", title: "Cao nguyên đá Đồng Văn", location: "Cao nguyên đá Đồng Văn", isHighlight: false, icon: "fa-cloud-sun", imageUrl: "https://baohagiang.vn/file/4028eaa4679b32c401679c0c74382a7e/4028eaa57cfdf90f017cfeb6ffe1248e/082022/dsc02233_20220815150644.jpg" },
     { time: "18:00 - 19:00", type: "🏠 Nhận phòng", title: "Check-in Homestay", location: "Maison de Hill Home", isHighlight: false, icon: "fa-bed", note: "Nghỉ ngơi và hồi phục sức khỏe sau ngày dài di chuyển.", imageUrl: "assets/images/Maison_de_Hill_Home.jpg" },
     { time: "19:00 - 20:30", type: "🍲 Ăn tối", title: "Lẩu gà đen", location: "Giàng Quán", isHighlight: false, icon: "fa-bowl-food", imageUrl: "assets/images/lau_ga_den_tay_bac.jpg" },
@@ -32,22 +27,22 @@ const day1Data = [
 // Dữ liệu mẫu mở rộng cho Ngày 2, 3, 4
 const day2Data = [
     { time: "07:00", type: "🚗 Khởi hành", title: "Khởi hành từ Đồng Văn", location: "Đồng Văn", isHighlight: false, note: "Gửi hành lý lại, đi Lũng Cú trưa quay về nhận", icon: "fa-motorcycle" },
-    { time: "08:00 - 08:30", type: "📸 Check-in", title: "Cột cờ Lũng Cú", location: "Lũng Cú, Đồng Văn", isHighlight: true, icon: "fa-flag", imageUrl: "assets/images/ngay_05_12_2026.jpeg" },
+    { time: "08:00 - 08:30", type: "📸 Check-in", title: "Cột cờ Lũng Cú", location: "Lũng Cú, Đồng Văn", isHighlight: true, icon: "fa-flag", imageUrl: "assets/images/ngay_05_12_2026.jpg" },
     { time: "08:45 - 09:15", type: "📸 Check-in", title: "Điểm cực bắc Việt Nam", location: "Điểm cực bắc Việt Nam", isHighlight: true, icon: "fa-compass", imageUrl: "assets/images/diem_cuc_bac.jpg" },
     {
         time: "09:15 - 09:45", type: "📸 Check-in", title: "Lô Lô Chải", location: "Lô Lô Chải", isHighlight: false, icon: "fa-route",
         imageUrl:
             [
                 "assets/images/lo_lo_chai.jpg",
-                "assets/images/lo_lo_chai_1.png",
+                "assets/images/lo_lo_chai_1.jpg",
             ]
     },
     { time: "09:45 - 10:45", type: "📸 Check-in", title: "Tả Gia Khâu", location: "Tả Gia Khâu", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/ta_gia_khau.jpg" },
     { time: "11:15 - 11:30", type: "📸 Check-in", title: "Chạm Lũng Cú", location: "Chạm Lũng Cú", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/cham_lung_cu.jpg" },
-    { time: "11:45 - 12:00", type: "🌄 Ngắm cảnh", title: "Điểm ngắm toàn cảnh Khia Lía", location: "Khia Lía", isHighlight: false, icon: "fa-mountain", imageUrl: "assets/images/khe_lia.webp" },
+    { time: "11:45 - 12:00", type: "🌄 Ngắm cảnh", title: "Điểm ngắm toàn cảnh Khia Lía", location: "Khia Lía", isHighlight: false, icon: "fa-mountain", imageUrl: "assets/images/khe_lia.jpg" },
     { time: "12:15 - 12:30", type: "🏠 Trả phòng", title: "Trả phòng Maison de Hill Home", location: "Maison de Hill Home", isHighlight: false, icon: "fa-bed", imageUrl: "assets/images/Maison_de_Hill_Home.jpg" },
     { time: "12:30 - 14:30", type: "🍱 Ăn trưa", title: "Ăn trưa và nghỉ ngơi", location: "Đồng Văn", isHighlight: false, icon: "fa-utensils" },
-    { time: "15:30 - 16:00", type: "📸 Check-in", title: "Mỏm đá rồng A Páo", location: "Mỏm đá rồng A Páo, Mã Pì Lèng", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/mon_da_rong_a_Pao.png" },
+    { time: "15:30 - 16:00", type: "📸 Check-in", title: "Mỏm đá rồng A Páo", location: "Mỏm đá rồng A Páo, Mã Pì Lèng", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/mon_da_rong_a_Pao.jpg" },
     { time: "16:10 - 16:30", type: "📸 Check-in", title: "Đài tưởng niệm Con đường Hạnh Phúc", location: "Trạm Thông tin Mèo Vạc, Mã Pì Lèng", isHighlight: true, icon: "fa-monument" },
     { time: "16:45 - 17:30", type: "🌄 Ngắm cảnh", title: "Ma Pi Leng Panorama Hotel", location: "Mã Pì Lèng", isHighlight: true, icon: "fa-mountain-sun", imageUrl: "https://i1-dulich.vnecdn.net/2023/08/15/DV2-9165-1692085761.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=hBR7NUBxj_oEgCKtGMeQ8Q" },
     { time: "17:30 - 17:45", type: "📸 Check-in", title: "Mỏm Đá Ảo Mộng", location: "Mỏm Đá Ảo Mộng", isHighlight: false, icon: "fa-route" },
@@ -80,7 +75,7 @@ const day4Data = [
     { time: "06:00 - 06:30", type: "🌄 Ngắm cảnh", title: "Đèo gió Minh Sơn", location: "Đèo gió Minh Sơn", isHighlight: true, icon: "fa-wind" },
     { time: "06:30 - 07:30", type: "🚗 Di chuyển", title: "Bắc Giáp", location: "Bắc Giáp", isHighlight: false, icon: "fa-route" },
     { time: "07:30 - 07:45", type: "🚗 Di chuyển", title: "Quốc lộ 34", location: "Quốc lộ 34", isHighlight: false, icon: "fa-road" },
-    { time: "07:45 - 08:15", type: "📸 Check-in", title: "P'apiu Resort, con đường thổ cẩm", location: "P'apiu Resort", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/ngay_07_12_2026.jpeg" },
+    { time: "07:45 - 08:15", type: "📸 Check-in", title: "P'apiu Resort, con đường thổ cẩm", location: "P'apiu Resort", isHighlight: false, icon: "fa-camera", imageUrl: "assets/images/ngay_07_12_2026.jpg" },
     { time: "08:15 - 08:30", type: "⏸️ Nghỉ chân", title: "Rest stop Ha Giang Loop", location: "Rest stop Ha Giang Loop", isHighlight: false, icon: "fa-mug-hot" },
     { time: "08:30 - 09:00", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: false, icon: "fa-flag-checkered" },
     { time: "09:30 - 09:35", type: "🛵 Trả xe", title: "Trả xe máy tại điểm thuê", location: "TP. Hà Giang", isHighlight: false, icon: "fa-motorcycle" },
@@ -102,7 +97,7 @@ const dayImagesInfo = {
         headerSub: "Thứ Sáu, ngày 04/12/2026"
     },
     2: {
-        src: "assets/images/ngay_05_12_2026.jpeg",
+        src: "assets/images/ngay_05_12_2026.jpg",
         fallback: "https://images.unsplash.com/photo-1626014903708-ec92745e6191?auto=format&fit=crop&w=1000&q=80",
         dateTag: "Hành Trình Ngày 2 (05/12/2026)",
         subtitle: "Đồng Văn → Lũng Cú → Mã Pí Lèng → Mèo Vạc",
@@ -112,7 +107,7 @@ const dayImagesInfo = {
         headerSub: "Thứ Bảy, ngày 05/12/2026"
     },
     3: {
-        src: "assets/images/ngay_06_12_2026.png",
+        src: "assets/images/ngay_06_12_2026.jpg",
         fallback: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
         dateTag: "Hành Trình Ngày 3 (06/12/2026)",
         subtitle: "Mèo Vạc → Mậu Duệ → Du Già",
@@ -122,7 +117,7 @@ const dayImagesInfo = {
         headerSub: "Chủ Nhật, ngày 06/12/2026"
     },
     4: {
-        src: "assets/images/ngay_07_12_2026.jpeg",
+        src: "assets/images/ngay_07_12_2026.jpg",
         fallback: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
         dateTag: "Hành Trình Ngày 4 (07/12/2026)",
         subtitle: "Du Già → Đường 195B → TP. Hà Giang",
