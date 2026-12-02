@@ -79,11 +79,7 @@ const day2Data = [
     },
     {
         time: "09:15 - 09:45", type: "📸 Check-in", title: "Lô Lô Chải", location: "Lô Lô Chải", isHighlight: false, icon: "fa-route",
-        imageUrl:
-            [
-                "assets/images/lo_lo_chai.jpg",
-                "assets/images/lo_lo_chai_1.jpg",
-            ]
+        imageUrl: "assets/images/d2_lo_lo_chai"
     },
     {
         time: "09:45 - 10:45", type: "📸 Check-in", title: "Tả Gia Khâu", location: "Tả Gia Khâu", isHighlight: false, icon: "fa-camera",
