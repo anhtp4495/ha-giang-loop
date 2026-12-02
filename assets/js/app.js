@@ -248,6 +248,26 @@
             const notice = document.getElementById('imageFallbackNotice');
             if (notice) notice.classList.add('hidden');
         }
+
+        function openImageZoom() {
+            const sourceImage = document.getElementById('dayImage');
+            const overlay = document.getElementById('imageZoomOverlay');
+            const zoomedImage = document.getElementById('zoomedImage');
+            if (!sourceImage || !overlay || !zoomedImage || !sourceImage.src) return;
+
+            zoomedImage.src = sourceImage.src;
+            zoomedImage.alt = sourceImage.alt || 'Ảnh phóng to';
+            overlay.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeImageZoom() {
+            const overlay = document.getElementById('imageZoomOverlay');
+            if (!overlay) return;
+            overlay.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
         // Xử lý khi ảnh local assets/images/ngay_04_12_2026.jpg lỗi hoặc chưa có sẵn
         function handleImageError(imgElement) {
             const currentTab = window.currentActiveTab || 1;
@@ -304,6 +324,10 @@
         }
 
         // Khởi tạo trang web khi tải xong
+        window.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeImageZoom();
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
             // Render dữ liệu các ngày
             renderTimeline(day1Data, 'timeline-day-1');
