@@ -79,15 +79,15 @@ const day2Data = [
     },
     {
         time: "09:15 - 09:45", type: "📸 Check-in", title: "Lô Lô Chải", location: "Lô Lô Chải", isHighlight: false, icon: "fa-route",
-        imageUrl: "assets/images/d2_lo_lo_chai"
+        imageFolder: "assets/images/d2_lo_lo_chai"
     },
     {
         time: "09:45 - 10:45", type: "📸 Check-in", title: "Tả Gia Khâu", location: "Tả Gia Khâu", isHighlight: false, icon: "fa-camera",
-        imageUrl: "assets/images/d2_ta_gia_khau"
+        imageFolder: "assets/images/d2_ta_gia_khau"
     },
     {
         time: "11:15 - 11:30", type: "📸 Check-in", title: "Chạm Lũng Cú", location: "Chạm Lũng Cú", isHighlight: false, icon: "fa-camera",
-        imageUrl: "assets/images/d2_cham_lung_cu"
+        imageFolder: "assets/images/d2_cham_lung_cu"
     },
     {
         time: "11:45 - 12:00", type: "🌄 Ngắm cảnh", title: "Điểm ngắm toàn cảnh Khia Lía", location: "Khia Lía", isHighlight: false, icon: "fa-mountain",
