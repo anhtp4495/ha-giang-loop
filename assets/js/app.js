@@ -137,6 +137,9 @@
 
             data.forEach((item, index) => {
                 const isStar = item.isHighlight;
+                const itemImages = item.imageUrl ? (Array.isArray(item.imageUrl) ? item.imageUrl : [item.imageUrl]) : [];
+                const hasImages = itemImages.length > 0;
+                const imageArgument = JSON.stringify(itemImages);
 
                 html += `
                 <div class="relative flex items-start group z-10 transition-all duration-300 hover:-translate-y-0.5">
@@ -148,7 +151,7 @@
 
                     <!-- Thẻ Nội Dung (Content Card) -->
                     <div class="ml-3 sm:ml-4 flex-1">
-                        <div class="p-4 sm:p-5 rounded-2xl transition-all duration-200 border ${isStar ? 'bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-white border-amber-300 highlight-card' : 'bg-white border-gray-100 hover:border-hg-leaf/40 hover:shadow-md'} ${item.imageUrl ? 'cursor-pointer hover:ring-2 hover:ring-hg-leaf/40' : ''}" ${item.imageUrl ? `role="button" tabindex="0" title="Nhấn để xem ảnh địa điểm" onclick="showTimelineImage('${item.imageUrl}')" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showTimelineImage('${item.imageUrl}'); }"` : ""}>
+                        <div class="p-4 sm:p-5 rounded-2xl transition-all duration-200 border ${isStar ? 'bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-white border-amber-300 highlight-card' : 'bg-white border-gray-100 hover:border-hg-leaf/40 hover:shadow-md'} ${hasImages ? 'cursor-pointer hover:ring-2 hover:ring-hg-leaf/40' : ''}" ${item.imageUrl ? `role="button" tabindex="0" title="Nhấn để xem ảnh địa điểm" onclick='showTimelineImage(${imageArgument})' onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showTimelineImage(${imageArgument}); }"` : ""}>
                             
                             <!-- Header thông tin thời gian & badge -->
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
@@ -193,21 +196,58 @@
             container.innerHTML = html;
         }
 
-        // Hiển thị ảnh gắn với timeline item khi người dùng chọn địa điểm
-        function showTimelineImage(imageUrl) {
-            if (!imageUrl) return;
+        let galleryImages = [];
+        let galleryIndex = 0;
+        let galleryTouchStartX = null;
 
-            const imgEl = document.getElementById('dayImage');
-            const notice = document.getElementById('imageFallbackNotice');
-
-            if (imgEl) {
-                imgEl.src = imageUrl;
-                imgEl.alt = 'Hình ảnh địa điểm trong lịch trình Hà Giang';
-            }
-
-            if (notice) notice.classList.add('hidden');
+        function setGallery(images) {
+            galleryImages = (Array.isArray(images) ? images : [images]).filter(Boolean);
+            galleryIndex = 0;
+            renderGalleryImage();
         }
 
+        function renderGalleryImage() {
+            const imgEl = document.getElementById('dayImage');
+            if (!imgEl || galleryImages.length === 0) return;
+            imgEl.src = galleryImages[galleryIndex];
+            const hasMultiple = galleryImages.length > 1;
+            const prev = document.getElementById('imagePrev');
+            const next = document.getElementById('imageNext');
+            const counter = document.getElementById('imageCounter');
+            [prev, next].forEach(button => {
+                if (!button) return;
+                button.classList.toggle('hidden', !hasMultiple);
+                button.classList.toggle('flex', hasMultiple);
+            });
+            if (counter) {
+                counter.textContent = (galleryIndex + 1) + '/' + galleryImages.length;
+                counter.classList.toggle('hidden', !hasMultiple);
+            }
+        }
+
+        function changeGalleryImage(direction) {
+            if (galleryImages.length < 2) return;
+            galleryIndex = (galleryIndex + direction + galleryImages.length) % galleryImages.length;
+            renderGalleryImage();
+        }
+
+        function handleGalleryTouchStart(event) {
+            galleryTouchStartX = event.changedTouches[0].clientX;
+        }
+
+        function handleGalleryTouchEnd(event) {
+            if (galleryTouchStartX === null) return;
+            const deltaX = event.changedTouches[0].clientX - galleryTouchStartX;
+            galleryTouchStartX = null;
+            if (Math.abs(deltaX) >= 40) changeGalleryImage(deltaX < 0 ? 1 : -1);
+        }
+
+        function showTimelineImage(imageUrls) {
+            if (!imageUrls) return;
+            setGallery(imageUrls);
+            const notice = document.getElementById('imageFallbackNotice');
+            if (notice) notice.classList.add('hidden');
+        }
         // Xử lý khi ảnh local assets/images/ngay_04_12_2026.jpg lỗi hoặc chưa có sẵn
         function handleImageError(imgElement) {
             const currentTab = window.currentActiveTab || 1;
@@ -249,7 +289,7 @@
             if (notice) notice.classList.add('hidden'); // Reset notice
             
             if (imgEl) {
-                imgEl.src = info.src;
+                setGallery(info.src);
                 imgEl.alt = info.title;
             }
 
@@ -270,6 +310,13 @@
             renderTimeline(day2Data, 'timeline-day-2');
             renderTimeline(day3Data, 'timeline-day-3');
             renderTimeline(day4Data, 'timeline-day-4');
+
+            const imageViewer = document.getElementById('imageViewer');
+            if (imageViewer) {
+                imageViewer.style.touchAction = 'pan-y';
+                imageViewer.addEventListener('touchstart', handleGalleryTouchStart, { passive: true });
+                imageViewer.addEventListener('touchend', handleGalleryTouchEnd, { passive: true });
+            }
 
             // Set mặc định Ngày 1
             switchTab(1);
