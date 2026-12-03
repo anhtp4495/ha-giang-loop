@@ -8,6 +8,7 @@ on:
       - "assets/images/**"
       - "tools/generate_gallery_manifest.py"
       - "tools/convert_heic_to_jpg.py"
+      - ".github/workflows/update-gallery-manifest.yml"
   workflow_dispatch:
 
 permissions:
