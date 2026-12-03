@@ -485,6 +485,11 @@ function switchTab(dayNumber) {
 }
 
 // Khởi tạo trang web khi tải xong
+window.addEventListener('pagehide', () => {
+    convertedHeicUrls.forEach(url => URL.revokeObjectURL(url));
+    convertedHeicUrls.clear();
+});
+
 window.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeImageZoom();
 });
