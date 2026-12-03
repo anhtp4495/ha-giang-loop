@@ -60,19 +60,38 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          PR_NUMBER=$(gh pr list \
-            --base main \
-            --head "${GITHUB_REPOSITORY_OWNER}:refactor/project-structure" \
-            --state open \
-            --json number \
-            --jq '.[0].number // empty')
-
-          if [ -z "$PR_NUMBER" ]; then
-            gh pr create \
+          find_open_pr() {
+            gh pr list \
               --base main \
-              --head refactor/project-structure \
-              --title "chore: update gallery images" \
-              --body "Automatically convert uploaded HEIC images to JPEG and regenerate the gallery manifest, including JPEG files with their original filenames."
-          else
-            echo "Pull request #$PR_NUMBER already exists."
+              --head "${GITHUB_REPOSITORY_OWNER}:refactor/project-structure" \
+              --state open \
+              --json number \
+              --jq '.[0].number // empty'
+          }
+
+          PR_NUMBER=$(find_open_pr)
+
+          if [ -n "$PR_NUMBER" ]; then
+            echo "Pull request #$PR_NUMBER already exists. Nothing to do."
+            exit 0
           fi
+
+          echo "No open pull request found. Creating one..."
+          if gh pr create \
+            --base main \
+            --head refactor/project-structure \
+            --title "chore: update gallery images" \
+            --body "Automatically convert uploaded HEIC images to JPEG and regenerate the gallery manifest, including JPEG files with their original filenames."; then
+            echo "Pull request created successfully."
+            exit 0
+          fi
+
+          # A PR may have been created between the initial check and create attempt.
+          PR_NUMBER=$(find_open_pr)
+          if [ -n "$PR_NUMBER" ]; then
+            echo "Pull request #$PR_NUMBER already exists. Treating this as success."
+            exit 0
+          fi
+
+          echo "Failed to create a pull request and no existing open PR was found."
+          exit 1
