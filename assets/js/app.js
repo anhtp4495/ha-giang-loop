@@ -99,7 +99,7 @@ const day2Data = [
         time: "15:30 - 16:00", type: "📸 Check-in", title: "Mỏm đá rồng A Páo", location: "Mỏm đá rồng A Páo, Mã Pì Lèng", isHighlight: false, icon: "fa-camera",
         imageFolder: "assets/images/d2_mon_da_rong_a_Pao"
     },
-    { time: "16:10 - 16:30", type: "📸 Check-in", title: "Đài tưởng niệm Con đường Hạnh Phúc", location: "Trạm Thông tin Mèo Vạc, Mã Pì Lèng", isHighlight: true, icon: "fa-monument" },
+    { time: "16:10 - 16:30", type: "📸 Check-in", title: "Đài tưởng niệm Con đường Hạnh Phúc", location: "Trạm Thông tin Mèo Vạc, Mã Pì Lèng", isHighlight: true, icon: "fa-monument", imageFolder: "assets/images/d2_dai_tuong_niem_con_duong_hanh_phuc" },
     {
         time: "16:45 - 17:30", type: "🌄 Ngắm cảnh", title: "Ma Pi Leng Panorama Hotel", location: "Mã Pì Lèng", isHighlight: true, icon: "fa-mountain-sun",
         imageFolder: "assets/images/d2_ma_pi_leng_cafe"
@@ -116,13 +116,13 @@ const day2Data = [
 
 const day3Data = [
     { time: "07:00", type: "🚗 Khởi hành", title: "Khởi hành từ Mèo Vạc", location: "Mèo Vạc", isHighlight: false, icon: "fa-motorcycle" },
-    { time: "07:45 - 10:00", type: "📸 Check-in", title: "Sông Nho Quế", location: "Bến thuyền Hẻm Tu Sản", isHighlight: true, icon: "fa-camera" },
-    { time: "10:45 - 11:00", type: "📸 Check-in", title: "Kho Tấu Viewpoint", location: "Kho Tấu Viewpoint", isHighlight: false, icon: "fa-camera" },
+    { time: "07:45 - 10:00", type: "📸 Check-in", title: "Sông Nho Quế", location: "Bến thuyền Hẻm Tu Sản", isHighlight: true, icon: "fa-camera", imageFolder: "assets/images/d3_song_nho_que" },
+    { time: "10:45 - 11:00", type: "📸 Check-in", title: "Kho Tấu Viewpoint", location: "Kho Tấu Viewpoint", isHighlight: false, icon: "fa-camera", imageFolder: "assets/images/d3_kho_tau_viewpoint" },
     { time: "11:15 - 11:30", type: "🏠 Trả phòng", title: "Trả phòng Lo Lo Guesthouse", location: "Lo Lo Guesthouse", isHighlight: false, icon: "fa-bed" },
     { time: "11:30 - 12:00", type: "🍱 Ăn trưa", title: "Ăn trưa tại Mèo Vạc", location: "Mèo Vạc", isHighlight: false, icon: "fa-utensils" },
-    { time: "13:00 - 13:15", type: "📸 Check-in", title: "Dốc cua chữ M", location: "Dốc cua chữ M", isHighlight: true, icon: "fa-camera" },
-    { time: "14:00 - 14:15", type: "📸 Check-in", title: "Điểm ngắm Mậu Duệ", location: "Điểm ngắm Mậu Duệ", isHighlight: false, icon: "fa-mountain" },
-    { time: "14:30 - 15:00", type: "📸 Check-in", title: "Trạm Thông Tin Du Già", location: "Trạm Thông Tin Du Già", isHighlight: true, icon: "fa-camera" },
+    { time: "13:00 - 13:15", type: "📸 Check-in", title: "Dốc cua chữ M", location: "Dốc cua chữ M", isHighlight: true, icon: "fa-camera", imageFolder: "assets/images/d3_doc_cua_chu_m" },
+    { time: "14:00 - 14:15", type: "📸 Check-in", title: "Điểm ngắm Mậu Duệ", location: "Điểm ngắm Mậu Duệ", isHighlight: false, icon: "fa-mountain", imageFolder: "assets/images/d3_diem_ngam_mau_due" },
+    { time: "14:30 - 15:00", type: "📸 Check-in", title: "Trạm Thông Tin Du Già", location: "Trạm Thông Tin Du Già", isHighlight: true, icon: "fa-camera", imageFolder: "assets/images/d3_tram_thong_tin_du_gia" },
     { time: "16:00 - 16:30", type: "🏠 Nhận phòng", title: "Nhận phòng Falls Junction Homestay", location: "Falls Junction Homestay, Du Già", isHighlight: false, icon: "fa-bed" },
     { time: "16:40 - 17:30", type: "🌄 Ngắm cảnh", title: "Thác Du Già", location: "Thác Du Già", isHighlight: true, icon: "fa-water" },
     { time: "17:30 - 19:00", type: "🏠 Nghỉ ngơi", title: "Nghỉ ngơi tại Falls Junction Homestay", location: "Falls Junction Homestay", isHighlight: false, icon: "fa-bed" },
@@ -139,7 +139,7 @@ const day4Data = [
     { time: "07:30 - 07:45", type: "🚗 Di chuyển", title: "Quốc lộ 34", location: "Quốc lộ 34", isHighlight: false, icon: "fa-road" },
     { time: "07:45 - 08:15", type: "📸 Check-in", title: "P'apiu Resort, con đường thổ cẩm", location: "P'apiu Resort", isHighlight: false, icon: "fa-camera", imageFolder: "assets/images/d4_ngay_07_12_2026" },
     { time: "08:15 - 08:30", type: "⏸️ Nghỉ chân", title: "Rest stop Ha Giang Loop", location: "Rest stop Ha Giang Loop", isHighlight: false, icon: "fa-mug-hot" },
-    { time: "08:30 - 09:00", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: false, icon: "fa-flag-checkered" },
+    { time: "08:30 - 09:00", type: "📸 Check-in", title: "Hà Giang cột mốc số 0", location: "TP. Hà Giang", isHighlight: false, icon: "fa-flag-checkered", imageFolder: "assets/images/d4_ha_giang_cot_moc_so_0" },
     { time: "09:30 - 09:35", type: "🛵 Trả xe", title: "Trả xe máy tại điểm thuê", location: "TP. Hà Giang", isHighlight: false, icon: "fa-motorcycle" },
     { time: "09:35 - 09:45", type: "🚗 Di chuyển", title: "Di chuyển ra Bến xe TP Hà Giang", location: "Bến xe TP. Hà Giang", isHighlight: false, icon: "fa-bus" },
     { time: "09:45 - 16:00", type: "🚗 Di chuyển", title: "Xe xuất phát về hướng Hà Nội / Nội Bài", location: "TP. Hà Giang → Nội Bài", isHighlight: false, icon: "fa-bus" },
