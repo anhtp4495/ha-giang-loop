@@ -335,6 +335,19 @@ function handleGalleryTouchEnd(event) {
 }
 
 const convertedHeicUrls = new Set();
+const galleryFolderCache = new Map();
+let galleryManifestPromise;
+
+function getGalleryManifest() {
+    if (!galleryManifestPromise) {
+        galleryManifestPromise = fetch('assets/data/gallery-manifest.json', { cache: 'force-cache' })
+            .then(response => {
+                if (!response.ok) throw new Error('Không thể tải danh sách ảnh gallery.');
+                return response.json();
+            });
+    }
+    return galleryManifestPromise;
+}
 
 async function loadHeicImage(imagePath) {
     const response = await fetch(imagePath);
@@ -358,54 +371,34 @@ async function loadHeicImage(imagePath) {
 
 async function loadFolderImages(folderPath) {
     const folder = folderPath.endsWith('/') ? folderPath : folderPath + '/';
-    const images = [];
+    if (galleryFolderCache.has(folder)) return galleryFolderCache.get(folder);
 
-    // For each number, prefer JPG; if absent, load HEIC and convert it to JPG in the browser.
-    for (let index = 1; index <= 100; index++) {
-        const jpgCandidates = [
-            `${folder}${index}.jpg`,
-            `${folder}${index}.JPG`
-        ];
-        let jpgPath = null;
+    const loading = (async () => {
+        const manifest = await getGalleryManifest();
+        const imagePaths = manifest[folder] || [];
 
-        for (const candidate of jpgCandidates) {
-            const jpgExists = await new Promise(resolve => {
-                const probe = new Image();
-                probe.onload = () => resolve(true);
-                probe.onerror = () => resolve(false);
-                probe.src = candidate;
-            });
-            if (jpgExists) {
-                jpgPath = candidate;
-                break;
+        // The manifest avoids probing up to 100 filenames one by one.
+        // JPG files are only requested when they are displayed in the gallery.
+        const images = [];
+        for (const imagePath of imagePaths) {
+            if (/\\.heic$/i.test(imagePath)) {
+                const convertedImage = await loadHeicImage(imagePath);
+                if (convertedImage) images.push(convertedImage);
+            } else {
+                images.push(imagePath);
             }
         }
+        return images;
+    })();
 
-        if (jpgPath) {
-            images.push(jpgPath);
-            continue;
-        }
-
-        const heicCandidates = [
-            `${folder}${index}.heic`,
-            `${folder}${index}.HEIC`
-        ];
-        let convertedImage = null;
-
-        try {
-            for (const candidate of heicCandidates) {
-                convertedImage = await loadHeicImage(candidate);
-                if (convertedImage) break;
-            }
-            if (!convertedImage) break;
-            images.push(convertedImage);
-        } catch (error) {
-            console.error(`Không thể tải/chuyển đổi ảnh số ${index} trong thư mục ${folder}:`, error);
-            break;
-        }
+    galleryFolderCache.set(folder, loading);
+    try {
+        return await loading;
+    } catch (error) {
+        galleryFolderCache.delete(folder);
+        console.error(`Không thể tải danh sách ảnh trong thư mục ${folder}:`, error);
+        throw error;
     }
-
-    return images;
 }
 
 async function showTimelineImage(imageSource) {
@@ -413,7 +406,11 @@ async function showTimelineImage(imageSource) {
 
     let images = imageSource;
     if (!Array.isArray(imageSource) && typeof imageSource === 'object' && imageSource.imageFolder) {
-        images = await loadFolderImages(imageSource.imageFolder);
+        try {
+            images = await loadFolderImages(imageSource.imageFolder);
+        } catch (error) {
+            return;
+        }
     }
 
     if (!images || (Array.isArray(images) && images.length === 0)) return;
