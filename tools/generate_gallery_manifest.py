@@ -33,9 +33,7 @@ def main() -> None:
             current = selected.get(number)
 
             # Prefer JPEG when both JPEG and HEIC versions exist.
-            if current is None or (
-                extension in {"jpg", "jpeg"} and current.suffix.lower() == ".heic"
-            ):
+            if current is None or (extension in {"jpg", "jpeg"} and current.suffix.lower() == ".heic"):
                 selected[number] = image_path
 
         if selected:
