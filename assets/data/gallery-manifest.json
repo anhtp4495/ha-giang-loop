@@ -51,6 +51,12 @@
     "assets/images/d1_doc_tham_ma/11.jpg",
     "assets/images/d1_doc_tham_ma/12.jpg"
   ],
+  "assets/images/d1_lau_ga_den_tay_bac/": [
+    "assets/images/d1_lau_ga_den_tay_bac/lau_ga_den_tay_bac.jpg"
+  ],
+  "assets/images/d1_maison_de_hill_home/": [
+    "assets/images/d1_maison_de_hill_home/Maison_de_Hill_Home.jpg"
+  ],
   "assets/images/d1_nui_doi_co_tien/": [
     "assets/images/d1_nui_doi_co_tien/1.jpg"
   ],
@@ -92,7 +98,10 @@
   ],
   "assets/images/d2_diem_cuc_bac/": [
     "assets/images/d2_diem_cuc_bac/1.jpg",
-    "assets/images/d2_diem_cuc_bac/2.jpg"
+    "assets/images/d2_diem_cuc_bac/2.jpg",
+    "assets/images/d2_diem_cuc_bac/IMG_2555.jpeg",
+    "assets/images/d2_diem_cuc_bac/IMG_2559.jpeg",
+    "assets/images/d2_diem_cuc_bac/IMG_2562.jpeg"
   ],
   "assets/images/d2_khe_lia/": [
     "assets/images/d2_khe_lia/1.jpg"
@@ -111,6 +120,9 @@
     "assets/images/d2_ma_pi_leng_cafe/2.jpg",
     "assets/images/d2_ma_pi_leng_cafe/3.jpg"
   ],
+  "assets/images/d2_maison_de_hill_home/": [
+    "assets/images/d2_maison_de_hill_home/Maison_de_Hill_Home.jpg"
+  ],
   "assets/images/d2_mom_da_ao_mong/": [
     "assets/images/d2_mom_da_ao_mong/1.jpg",
     "assets/images/d2_mom_da_ao_mong/2.jpg",
@@ -121,16 +133,6 @@
   "assets/images/d2_mon_da_rong_a_Pao/": [
     "assets/images/d2_mon_da_rong_a_Pao/1.jpg",
     "assets/images/d2_mon_da_rong_a_Pao/2.jpg"
-  ],
-  "assets/images/d2_song_nho_que/": [
-    "assets/images/d2_song_nho_que/1.jpg",
-    "assets/images/d2_song_nho_que/2.jpg",
-    "assets/images/d2_song_nho_que/3.jpg",
-    "assets/images/d2_song_nho_que/4.jpg",
-    "assets/images/d2_song_nho_que/5.jpg",
-    "assets/images/d2_song_nho_que/6.jpg",
-    "assets/images/d2_song_nho_que/7.jpg",
-    "assets/images/d2_song_nho_que/8.jpg"
   ],
   "assets/images/d2_ta_gia_khau/": [
     "assets/images/d2_ta_gia_khau/1.jpg",
@@ -143,9 +145,43 @@
     "assets/images/d2_ta_gia_khau/8.jpg",
     "assets/images/d2_ta_gia_khau/9.jpg",
     "assets/images/d2_ta_gia_khau/10.jpg",
-    "assets/images/d2_ta_gia_khau/11.jpg"
+    "assets/images/d2_ta_gia_khau/11.jpg",
+    "assets/images/d2_ta_gia_khau/12.jpg"
   ],
   "assets/images/d3_cua_chu_M/": [
     "assets/images/d3_cua_chu_M/1.jpg"
+  ],
+  "assets/images/d3_diem_ngam_mau_due/": [
+    "assets/images/d3_diem_ngam_mau_due/1.jpg",
+    "assets/images/d3_diem_ngam_mau_due/2.jpg",
+    "assets/images/d3_diem_ngam_mau_due/3.jpg"
+  ],
+  "assets/images/d3_doc_cua_chu_m/": [
+    "assets/images/d3_doc_cua_chu_m/1.jpg",
+    "assets/images/d3_doc_cua_chu_m/3.jpg",
+    "assets/images/d3_doc_cua_chu_m/4.jpg"
+  ],
+  "assets/images/d3_kho_tau_viewpoint/": [
+    "assets/images/d3_kho_tau_viewpoint/1.jpg",
+    "assets/images/d3_kho_tau_viewpoint/2.jpg",
+    "assets/images/d3_kho_tau_viewpoint/3.jpg"
+  ],
+  "assets/images/d3_song_nho_que/": [
+    "assets/images/d3_song_nho_que/1.jpg",
+    "assets/images/d3_song_nho_que/2.jpg",
+    "assets/images/d3_song_nho_que/3.jpg",
+    "assets/images/d3_song_nho_que/4.jpg",
+    "assets/images/d3_song_nho_que/5.jpg",
+    "assets/images/d3_song_nho_que/6.jpg",
+    "assets/images/d3_song_nho_que/7.jpg",
+    "assets/images/d3_song_nho_que/8.jpg"
+  ],
+  "assets/images/d3_tram_thong_tin_du_gia/": [
+    "assets/images/d3_tram_thong_tin_du_gia/1.jpg",
+    "assets/images/d3_tram_thong_tin_du_gia/2.jpg",
+    "assets/images/d3_tram_thong_tin_du_gia/3.jpg"
+  ],
+  "assets/images/d4_ngay_07_12_2026/": [
+    "assets/images/d4_ngay_07_12_2026/ngay_07_12_2026.jpg"
   ]
 }
