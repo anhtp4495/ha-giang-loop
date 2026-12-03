@@ -6,6 +6,8 @@ on:
       - refactor/project-structure
     paths:
       - "assets/images/**"
+      - "tools/generate_gallery_manifest.py"
+      - "tools/convert_heic_to_jpg.py"
   workflow_dispatch:
 
 permissions:
@@ -69,7 +71,7 @@ jobs:
               --base main \
               --head refactor/project-structure \
               --title "chore: update gallery images" \
-              --body "Automatically converted uploaded HEIC images to JPEG and regenerated the gallery manifest."
+              --body "Automatically convert uploaded HEIC images to JPEG and regenerate the gallery manifest, including JPEG files with their original filenames."
           else
             echo "Pull request #$PR_NUMBER already exists."
           fi
