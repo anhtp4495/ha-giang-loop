@@ -330,7 +330,7 @@ let galleryManifestPromise;
 
 function getGalleryManifest() {
     if (!galleryManifestPromise) {
-        galleryManifestPromise = fetch('assets/data/gallery-manifest.json', { cache: 'force-cache' })
+        galleryManifestPromise = fetch('assets/data/gallery-manifest.json')
             .then(response => {
                 if (!response.ok) throw new Error('Không thể tải danh sách ảnh gallery.');
                 return response.json();
