@@ -6,12 +6,37 @@ Run from the repository root:
 """
 
 import json
-import re
 from pathlib import Path
 
 IMAGE_ROOT = Path("assets/images")
 OUTPUT = Path("assets/data/gallery-manifest.json")
-IMAGE_PATTERN = re.compile(r"^(\d+)\.(jpe?g|heic)$", re.IGNORECASE)
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".heic"}
+
+
+def image_group_key(image_path: Path):
+    """Keep numbered images grouped numerically and other names by stem."""
+    stem = image_path.stem
+    if stem.isdigit():
+        return ("number", int(stem))
+    return ("name", stem.casefold())
+
+
+def image_priority(image_path: Path):
+    """Prefer JPEG over HEIC when both formats share the same filename."""
+    extension = image_path.suffix.lower()
+    if extension == ".jpg":
+        return 0
+    if extension == ".jpeg":
+        return 1
+    return 2
+
+
+def image_sort_key(image_path: Path):
+    """List numbered images first, followed by other filenames alphabetically."""
+    group_key = image_group_key(image_path)
+    if group_key[0] == "number":
+        return (0, group_key[1], image_path.name.casefold())
+    return (1, group_key[1], image_path.name.casefold())
 
 
 def main() -> None:
@@ -21,26 +46,20 @@ def main() -> None:
         selected = {}
 
         for image_path in folder.iterdir():
-            if not image_path.is_file():
+            if not image_path.is_file() or image_path.suffix.lower() not in IMAGE_EXTENSIONS:
                 continue
 
-            match = IMAGE_PATTERN.match(image_path.name)
-            if not match:
-                continue
+            key = image_group_key(image_path)
+            current = selected.get(key)
 
-            number = int(match.group(1))
-            extension = match.group(2).lower()
-            current = selected.get(number)
-
-            # Prefer JPEG when both JPEG and HEIC versions exist.
-            if current is None or (extension in {"jpg", "jpeg"} and current.suffix.lower() == ".heic"):
-                selected[number] = image_path
+            if current is None or image_priority(image_path) < image_priority(current):
+                selected[key] = image_path
 
         if selected:
             key = folder.as_posix().rstrip("/") + "/"
             manifest[key] = [
-                selected[number].as_posix()
-                for number in sorted(selected)
+                image_path.as_posix()
+                for image_path in sorted(selected.values(), key=image_sort_key)
             ]
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
