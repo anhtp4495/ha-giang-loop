@@ -179,7 +179,7 @@ const dayImagesInfo = {
         headerSub: "Chủ Nhật, ngày 06/12/2026"
     },
     4: {
-        src: "assets/images/ngay_07_12_2026.jpg",
+        src: "assets/images/d4_ngay_07_12_2026/ngay_07_12_2026.jpg",
         fallback: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
         dateTag: "Hành Trình Ngày 4 (07/12/2026)",
         subtitle: "Du Già → Đường 195B → TP. Hà Giang",
