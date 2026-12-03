@@ -1,0 +1,69 @@
+name: Update Gallery Manifest
+
+on:
+  push:
+    branches:
+      - refactor/project-structure
+    paths:
+      - "assets/images/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: gallery-manifest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout upload branch
+        uses: actions/checkout@v4
+        with:
+          ref: refactor/project-structure
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Generate gallery manifest
+        run: python tools/generate_gallery_manifest.py
+
+      - name: Commit manifest if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/gallery-manifest.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update gallery manifest"
+            git push origin HEAD:refactor/project-structure
+          else
+            echo "Gallery manifest is already up to date."
+          fi
+
+      - name: Create pull request if needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR_NUMBER=$(gh pr list \
+            --base main \
+            --head "${GITHUB_REPOSITORY_OWNER}:refactor/project-structure" \
+            --state open \
+            --json number \
+            --jq '.[0].number // empty')
+
+          if [ -z "$PR_NUMBER" ]; then
+            gh pr create \
+              --base main \
+              --head refactor/project-structure \
+              --title "chore: update gallery images" \
+              --body "Automatically generated gallery manifest after image uploads."
+          else
+            echo "Pull request #$PR_NUMBER already exists."
+          fi
